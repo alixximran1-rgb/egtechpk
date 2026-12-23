@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /cgi-bin/
+Disallow: /cgi-sys/
+
+Sitemap: https://egtechpk.com/sitemap.xml

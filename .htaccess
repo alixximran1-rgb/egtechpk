@@ -1,0 +1,102 @@
+# EG Tech - cPanel/Apache static hosting
+# Updated 2026-07-29 (SEO fixes + legacy cleanup). Backups: .htaccess.backup-2026-07-29, .htaccess.backup-2026-07-29b
+Options -MultiViews -Indexes
+RewriteEngine On
+
+# ---------- 1. Force HTTPS ----------
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://egtechpk.com%{REQUEST_URI} [L,R=301]
+
+# ---------- 2. Force non-www (canonical host) ----------
+RewriteCond %{HTTP_HOST} ^www\.egtechpk\.com$ [NC]
+RewriteRule ^ https://egtechpk.com%{REQUEST_URI} [L,R=301]
+
+# ---------- 2b. Legacy template leftovers -> 410 Gone ----------
+# Old website-builder pages that were never part of EG Tech
+# (/privacy/, /legal-notice/, /subpage/ etc. still served template filler).
+RewriteRule ^(privacy|legal-notice|subpage|blog-single-page-layout|jobs-1|jobs-1-item|modules-1|modules-1-item|real-estate|real-estate-single-page-layout|webcard|bundles|g)(/.*)?$ - [R=410,L,NC]
+ErrorDocument 410 /404.html
+
+# ---------- 2c. Never serve archives, dumps, source build files, or backup copies ----------
+RewriteRule ^(src|storage)(/|$) - [R=404,L,NC]
+RewriteRule ^(build\.mjs|dev-server\.mjs|package\.json|package-lock\.json)$ - [R=404,L,NC]
+RewriteRule \.(zip|tar|tgz|gz|bz2|rar|7z|bak|sql|log|env|ini|sh|jsonl)$ - [R=404,L,NC]
+RewriteRule \.backup-[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z]?$ - [R=404,L,NC]
+
+# ---------- 2d. Canonicalize /index.html and /dir/index.html -> clean / URLs ----------
+RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://egtechpk.com/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+(.+?)/index\.html[\s?] [NC]
+RewriteRule ^(.+?)/index\.html$ https://egtechpk.com/$1/ [R=301,L]
+
+# ---------- 3. Pretty URLs: add trailing slash ONLY when a prerendered
+#             index.html actually exists. Prevents the infinite redirect
+#             loop that used to happen on non-existent URLs.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^(.+[^/])$ /$1/ [L,R=301]
+
+# ---------- 4. Real 404 for everything else ----------
+ErrorDocument 404 /404.html
+
+# ---------- 5. Cache lifetimes ----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html                "access plus 0 seconds"
+  ExpiresByType text/css                 "access plus 1 year"
+  ExpiresByType text/javascript          "access plus 1 year"
+  ExpiresByType application/javascript   "access plus 1 year"
+  ExpiresByType image/png                "access plus 1 year"
+  ExpiresByType image/jpeg               "access plus 1 year"
+  ExpiresByType image/webp               "access plus 1 year"
+  ExpiresByType image/avif               "access plus 1 year"
+  ExpiresByType image/svg+xml            "access plus 1 year"
+  ExpiresByType image/x-icon             "access plus 1 year"
+  ExpiresByType font/woff2               "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|mjs|css|woff2?|png|jpe?g|webp|avif|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(xml|txt)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=15552000"
+</IfModule>
+
+# ---------- 6. Compression (text/javascript was missing before, which is
+#             why the 371 KB JS bundle was served uncompressed) ----------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml \
+    text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml \
+    text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# ---------- 7. SEO & Web Manifest Enhancements ----------
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "^contact\.php$">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php81” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php81 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
