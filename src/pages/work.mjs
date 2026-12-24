@@ -125,7 +125,12 @@ export function buildWorkPage() {
                     <strong data-voice-title>Inbound Receptionist · Dental Care</strong>
                     <span data-voice-latency>~680ms realtime latency · EN / UR</span>
                   </div>
-                  <button type="button" class="btn btn-accent btn-sm vsc-play-btn" data-voice-play>Play Call Demo</button>
+                  <div class="vsc-controls">
+                    <button type="button" class="vsc-mute-btn" data-voice-mute aria-label="Mute or unmute call audio" aria-pressed="false" title="Toggle voice audio">
+                      ${ICONS.volumeOn}
+                    </button>
+                    <button type="button" class="btn btn-accent btn-sm vsc-play-btn" data-voice-play>Play Call Demo</button>
+                  </div>
                 </div>
 
                 <div class="vsc-transcript" style="margin:0 18px;" data-voice-log></div>

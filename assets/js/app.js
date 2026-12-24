@@ -394,7 +394,23 @@
     });
   }
 
-  initTabGroup(document.querySelector('[data-hero-demo]'), 'data-hero-mode', 'data-hero-pane');
+  const voiceControllers = new Set();
+
+  function stopAllVoiceSims(exceptRoot) {
+    voiceControllers.forEach((ctrl) => {
+      if (ctrl.root !== exceptRoot) ctrl.stop(false);
+    });
+  }
+
+  initTabGroup(document.querySelector('[data-hero-demo]'), 'data-hero-mode', 'data-hero-pane', (panel, target) => {
+    const sim = panel.querySelector('[data-voice-sim]');
+    if (target === 'ai' && sim && sim._voiceCtrl) {
+      stopAllVoiceSims(sim);
+      sim._voiceCtrl.start();
+    } else {
+      stopAllVoiceSims(null);
+    }
+  });
   initTabGroup(document.querySelector('[data-hero-pane="web"]'), 'data-web-sample', 'data-web-panel');
   initTabGroup(document.querySelector('[data-hero-stage]'), 'data-stage-tab', 'data-stage-panel');
   initTabGroup(document.querySelector('[data-playbook-wrap]'), 'data-playbook-tab', 'data-playbook-panel');
@@ -766,7 +782,15 @@
   applyCurrency(getSavedCountry(), false);
 
   /* ---------- Interactive Sandbox (/work/#ai-sandbox + AI Voice Simulator) ---------- */
-  initTabGroup(document.querySelector('[data-sandbox-shell]'), 'data-sandbox-mode', 'data-sandbox-pane');
+  initTabGroup(document.querySelector('[data-sandbox-shell]'), 'data-sandbox-mode', 'data-sandbox-pane', (panel, target) => {
+    const sim = panel.querySelector('[data-voice-sim]');
+    if (target === 'voice' && sim && sim._voiceCtrl) {
+      stopAllVoiceSims(sim);
+      sim._voiceCtrl.start();
+    } else {
+      stopAllVoiceSims(null);
+    }
+  });
 
   const VOICE_SCENARIOS = {
     clinic: {
@@ -864,6 +888,87 @@
     },
   };
 
+  const VOLUME_ON_SVG =
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  const VOLUME_OFF_SVG =
+    '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+
+  let sharedAudioCtx = null;
+  let activeUtterance = null;
+
+  function ensureAudioCtx() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+      if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
+      return sharedAudioCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function playStudioTone(kind) {
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const playBeep = (startOffset, freqA, freqB, dur, peak) => {
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now + startOffset);
+        g.gain.exponentialRampToValueAtTime(peak, now + startOffset + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + dur);
+        g.connect(ctx.destination);
+
+        [freqA, freqB].forEach((f) => {
+          if (!f) return;
+          const osc = ctx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + startOffset);
+          osc.connect(g);
+          osc.start(now + startOffset);
+          osc.stop(now + startOffset + dur + 0.02);
+        });
+      };
+
+      if (kind === 'connect') {
+        playBeep(0, 440, 554.37, 0.14, 0.032);
+        playBeep(0.16, 587.33, 880, 0.18, 0.036);
+      } else if (kind === 'complete') {
+        playBeep(0, 659.25, 0, 0.1, 0.025);
+        playBeep(0.11, 880, 0, 0.15, 0.028);
+      }
+    } catch (_) {}
+  }
+
+  function pickVoice(role) {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+    const enVoices = voices.filter((v) => /^en/i.test(v.lang || ''));
+    const pool = enVoices.length ? enVoices : voices;
+    if (role === 'ai') {
+      return (
+        pool.find((v) => /aria|jenny|samantha|zira|hazel|susan|natural|google us english/i.test(v.name)) ||
+        pool[0]
+      );
+    }
+    return (
+      pool.find((v) => /david|mark|daniel|guy|ryan|george|male|uk english male/i.test(v.name)) ||
+      pool[1] ||
+      pool[0]
+    );
+  }
+
+  if ('speechSynthesis' in window && typeof window.speechSynthesis.getVoices === 'function') {
+    window.speechSynthesis.getVoices();
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', () => {
+        window.speechSynthesis.getVoices();
+      });
+    }
+  }
+
   document.querySelectorAll('[data-voice-sim]').forEach((simRoot) => {
     const scenarioBtns = simRoot.querySelectorAll('[data-voice-scenario]');
     const titleEl = simRoot.querySelector('[data-voice-title]');
@@ -872,15 +977,48 @@
     const statusEl = simRoot.querySelector('[data-voice-status]');
     const waveEl = simRoot.querySelector('[data-voice-wave]');
     const playBtn = simRoot.querySelector('[data-voice-play]');
+    const muteBtn = simRoot.querySelector('[data-voice-mute]');
     const logEl = simRoot.querySelector('[data-voice-log]');
 
     let activeKey = 'clinic';
     let playbackTimers = [];
+    let playbackToken = 0;
+    let isPlaying = false;
+    let isMuted = false;
 
-    function clearPlayback() {
+    function cancelSpeech() {
+      activeUtterance = null;
+      if (
+        'speechSynthesis' in window &&
+        (window.speechSynthesis.speaking || window.speechSynthesis.pending)
+      ) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (_) {}
+      }
+    }
+
+    function clearTimers() {
       playbackTimers.forEach((id) => clearTimeout(id));
       playbackTimers = [];
+    }
+
+    function stopScenario(restoreFullTranscript) {
+      playbackToken += 1;
+      clearTimers();
+      cancelSpeech();
+      isPlaying = false;
       if (waveEl) waveEl.classList.remove('is-playing');
+      if (playBtn) playBtn.textContent = 'Play Call Demo';
+      if (statusEl) statusEl.textContent = 'Ready · Click Play';
+      if (logEl) {
+        logEl.querySelectorAll('.vsc-line.is-speaking').forEach((n) => n.classList.remove('is-speaking'));
+        if (restoreFullTranscript) {
+          const sc = VOICE_SCENARIOS[activeKey] || VOICE_SCENARIOS.clinic;
+          logEl.innerHTML = '';
+          sc.turns.forEach((t) => logEl.appendChild(createTurnNode(t)));
+        }
+      }
     }
 
     function createTurnNode(turn) {
@@ -896,8 +1034,16 @@
       return wrap;
     }
 
+    function updateMuteUi() {
+      if (!muteBtn) return;
+      muteBtn.setAttribute('aria-pressed', String(isMuted));
+      muteBtn.classList.toggle('is-muted', isMuted);
+      muteBtn.innerHTML = isMuted ? VOLUME_OFF_SVG : VOLUME_ON_SVG;
+      muteBtn.title = isMuted ? 'Unmute call audio' : 'Mute call audio';
+    }
+
     function loadScenario(key, showAll) {
-      clearPlayback();
+      stopScenario(false);
       const sc = VOICE_SCENARIOS[key] || VOICE_SCENARIOS.clinic;
       activeKey = key;
       scenarioBtns.forEach((b) => {
@@ -918,36 +1064,127 @@
       }
     }
 
-    function playScenario() {
-      const sc = VOICE_SCENARIOS[activeKey] || VOICE_SCENARIOS.clinic;
-      loadScenario(activeKey, false);
-      if (waveEl) waveEl.classList.add('is-playing');
-      if (statusEl) statusEl.textContent = 'Live Call Active...';
-      if (playBtn) playBtn.textContent = 'Restart Demo';
+    function speakTurn(turn, idx, sc, myToken) {
+      if (myToken !== playbackToken) return;
+      let turnNode = null;
+      if (logEl) {
+        logEl.querySelectorAll('.vsc-line.is-speaking').forEach((n) => n.classList.remove('is-speaking'));
+        turnNode = createTurnNode(turn);
+        turnNode.classList.add('is-speaking');
+        logEl.appendChild(turnNode);
+        logEl.scrollTop = logEl.scrollHeight;
+      }
 
-      sc.turns.forEach((turn, idx) => {
-        const tid = setTimeout(() => {
-          if (logEl) {
-            logEl.appendChild(createTurnNode(turn));
-            logEl.scrollTop = logEl.scrollHeight;
-          }
-          if (idx === sc.turns.length - 1) {
-            if (waveEl) waveEl.classList.remove('is-playing');
-            if (statusEl) statusEl.textContent = 'Call Completed · CRM Synced';
-            if (playBtn) playBtn.textContent = 'Replay Call';
-          }
-        }, idx * 800 + 180);
-        playbackTimers.push(tid);
-      });
+      const fallbackMs = Math.max(1500, Math.min(3800, turn.text.length * 46));
+      let settled = false;
+      let watchdogId = 0;
+
+      const advance = () => {
+        if (settled || myToken !== playbackToken) return;
+        settled = true;
+        if (watchdogId) clearTimeout(watchdogId);
+        if (turnNode) turnNode.classList.remove('is-speaking');
+
+        if (idx < sc.turns.length - 1) {
+          const pauseId = setTimeout(() => speakTurn(sc.turns[idx + 1], idx + 1, sc, myToken), 260);
+          playbackTimers.push(pauseId);
+        } else {
+          isPlaying = false;
+          if (waveEl) waveEl.classList.remove('is-playing');
+          if (statusEl) statusEl.textContent = 'Call Completed · CRM Synced';
+          if (playBtn) playBtn.textContent = 'Replay Call';
+          if (!isMuted) playStudioTone('complete');
+        }
+      };
+
+      const canSpeak =
+        !isMuted && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function';
+
+      if (canSpeak) {
+        try {
+          const utter = new SpeechSynthesisUtterance(turn.text);
+          const v = pickVoice(turn.role);
+          if (v) utter.voice = v;
+          utter.lang = (v && v.lang) || 'en-US';
+          utter.rate = turn.role === 'ai' ? 1.05 : 1.0;
+          utter.pitch = turn.role === 'ai' ? 1.06 : 0.92;
+          activeUtterance = utter;
+
+          utter.onend = advance;
+          utter.onerror = advance;
+          // Watchdog ensures playback finishes even if an OS lacks TTS voices
+          watchdogId = setTimeout(advance, fallbackMs + 3800);
+          playbackTimers.push(watchdogId);
+          window.speechSynthesis.speak(utter);
+          return;
+        } catch (_) {}
+      }
+
+      watchdogId = setTimeout(advance, fallbackMs);
+      playbackTimers.push(watchdogId);
+    }
+
+    function playScenario() {
+      stopAllVoiceSims(simRoot);
+      const sc = VOICE_SCENARIOS[activeKey] || VOICE_SCENARIOS.clinic;
+      const hadSpeech =
+        'speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending);
+      loadScenario(activeKey, false);
+
+      isPlaying = true;
+      const myToken = playbackToken;
+      if (waveEl) waveEl.classList.add('is-playing');
+      if (statusEl) statusEl.textContent = isMuted ? 'Visual Call Active (Muted)...' : 'Live AI Call Speaking...';
+      if (playBtn) playBtn.textContent = 'Stop Demo';
+
+      if (!isMuted) playStudioTone('connect');
+
+      const startDelay = hadSpeech ? 90 : 0;
+      if (startDelay === 0) {
+        speakTurn(sc.turns[0], 0, sc, myToken);
+      } else {
+        const startId = setTimeout(() => speakTurn(sc.turns[0], 0, sc, myToken), startDelay);
+        playbackTimers.push(startId);
+      }
     }
 
     scenarioBtns.forEach((btn) => {
-      btn.addEventListener('click', () => loadScenario(btn.getAttribute('data-voice-scenario'), true));
+      btn.addEventListener('click', () => {
+        activeKey = btn.getAttribute('data-voice-scenario') || 'clinic';
+        playScenario();
+      });
     });
+
     if (playBtn) {
-      playBtn.addEventListener('click', playScenario);
+      playBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          stopScenario(true);
+        } else {
+          playScenario();
+        }
+      });
     }
 
+    if (muteBtn) {
+      muteBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        updateMuteUi();
+        if (isMuted) cancelSpeech();
+        if (statusEl && isPlaying) {
+          statusEl.textContent = isMuted ? 'Visual Call Active (Muted)...' : 'Live AI Call Speaking...';
+        }
+      });
+    }
+
+    const ctrl = {
+      root: simRoot,
+      start: playScenario,
+      stop: (restore = true) => stopScenario(restore),
+    };
+    simRoot._voiceCtrl = ctrl;
+    voiceControllers.add(ctrl);
+
+    updateMuteUi();
     loadScenario('clinic', true);
   });
 

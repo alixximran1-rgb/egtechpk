@@ -187,7 +187,12 @@ export function buildHomePage() {
                     <strong data-voice-title>Clinic Appointment Receptionist</strong>
                     <span data-voice-latency>Answers calls 24/7 in English &amp; Urdu</span>
                   </div>
-                  <button type="button" class="btn btn-accent btn-sm vsc-play-btn" data-voice-play>Play Call Demo</button>
+                  <div class="vsc-controls">
+                    <button type="button" class="vsc-mute-btn" data-voice-mute aria-label="Mute or unmute call audio" aria-pressed="false" title="Toggle voice audio">
+                      ${ICONS.volumeOn}
+                    </button>
+                    <button type="button" class="btn btn-accent btn-sm vsc-play-btn" data-voice-play>Play Call Demo</button>
+                  </div>
                 </div>
 
                 <div class="vsc-transcript" data-voice-log></div>

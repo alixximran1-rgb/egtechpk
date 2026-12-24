@@ -5407,19 +5407,6 @@ button, input, textarea, select {
 .hero-demo-card {
   position: relative;
   z-index: 1;
-  transform-style: preserve-3d;
-}
-
-.hero-demo-card:hover .hdc-top,
-.hero-demo-card:hover .wpb-price,
-.hero-demo-card:hover .vsc-call-stage {
-  transform: translate3d(0, 0, 14px);
-}
-
-.hero-demo-card .hdc-top,
-.hero-demo-card .wpb-price,
-.hero-demo-card .vsc-call-stage {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .offer-card {
@@ -5559,6 +5546,42 @@ button, input, textarea, select {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+}
+
+.vsc-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vsc-mute-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--accent);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.vsc-mute-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.vsc-mute-btn.is-muted {
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.vsc-line.is-speaking {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(22, 43, 77, 0.12);
 }
 
 .vsc-wave {
