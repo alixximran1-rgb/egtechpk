@@ -74,25 +74,60 @@
   const countrySwitcher = document.querySelector('[data-country-switcher]');
   const countryToggle = document.querySelector('[data-country-toggle]');
   const countryMenu = document.querySelector('[data-country-menu]');
+  const contactSwitcher = document.querySelector('[data-contact-switcher]');
+  const contactToggle = document.querySelector('[data-contact-toggle]');
+  const contactMenu = document.querySelector('[data-contact-menu]');
+
+  function closeCountryMenu() {
+    if (countryMenu && countryToggle && countryMenu.classList.contains('is-open')) {
+      countryMenu.classList.remove('is-open');
+      countryToggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function closeContactMenu() {
+    if (contactMenu && contactToggle && contactMenu.classList.contains('is-open')) {
+      contactMenu.classList.remove('is-open');
+      contactToggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+
   if (countrySwitcher && countryToggle && countryMenu) {
     countryToggle.addEventListener('click', (e) => {
       e.stopPropagation();
+      closeContactMenu();
       const open = countryMenu.classList.toggle('is-open');
       countryToggle.setAttribute('aria-expanded', String(open));
     });
-    document.addEventListener('click', (e) => {
-      if (!countrySwitcher.contains(e.target) && countryMenu.classList.contains('is-open')) {
-        countryMenu.classList.remove('is-open');
-        countryToggle.setAttribute('aria-expanded', 'false');
-      }
+  }
+
+  if (contactSwitcher && contactToggle && contactMenu) {
+    contactToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeCountryMenu();
+      const open = contactMenu.classList.toggle('is-open');
+      contactToggle.setAttribute('aria-expanded', String(open));
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && countryMenu.classList.contains('is-open')) {
-        countryMenu.classList.remove('is-open');
-        countryToggle.setAttribute('aria-expanded', 'false');
-      }
+    contactMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => closeContactMenu());
     });
   }
+
+  document.addEventListener('click', (e) => {
+    if (countrySwitcher && !countrySwitcher.contains(e.target)) {
+      closeCountryMenu();
+    }
+    if (contactSwitcher && !contactSwitcher.contains(e.target)) {
+      closeContactMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeCountryMenu();
+      closeContactMenu();
+    }
+  });
 
   document.querySelectorAll('[data-set-country]').forEach((btn) => {
     btn.addEventListener('click', () => {

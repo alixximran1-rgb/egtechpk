@@ -254,10 +254,44 @@ export function renderLayout({
             </div>
           </div>
 
-          <a href="${waLink("Hi EG Tech! Let's discuss my project.")}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm masthead-wa">
-            ${ICONS.whatsapp}
-            <span>WhatsApp</span>
-          </a>
+          <div class="contact-switcher" data-contact-switcher>
+            <button type="button" class="contact-trigger" data-contact-toggle aria-expanded="false" aria-label="Contact Us — Email and WhatsApp">
+              ${ICONS.mail}
+              <span>Contact Us</span>
+              ${ICONS.chevronDown}
+            </button>
+            <div class="contact-menu" data-contact-menu role="region" aria-label="Direct contact details">
+              <div class="contact-menu-head">
+                <span>Contact Us</span>
+                <small>Under 4h reply</small>
+              </div>
+              <a href="mailto:${SITE.email}" class="contact-menu-row">
+                <span class="contact-menu-ico">${ICONS.mail}</span>
+                <span class="contact-menu-meta">
+                  <span class="contact-menu-label">Email</span>
+                  <span class="contact-menu-value">${SITE.email}</span>
+                </span>
+              </a>
+              <a href="${waLink("Hi EG Tech! Let's discuss my project.")}" target="_blank" rel="noopener" class="contact-menu-row is-wa">
+                <span class="contact-menu-ico">${ICONS.whatsapp}</span>
+                <span class="contact-menu-meta">
+                  <span class="contact-menu-label">WhatsApp &middot; ${esc(SITE.founder.name)}</span>
+                  <span class="contact-menu-value">${esc(SITE.phoneDisplay)}</span>
+                </span>
+              </a>
+              <a href="https://wa.me/${SITE.coFounder.whatsappNum}?text=${encodeURIComponent("Hi Ali! Let's discuss a project.")}" target="_blank" rel="noopener" class="contact-menu-row is-wa">
+                <span class="contact-menu-ico">${ICONS.whatsapp}</span>
+                <span class="contact-menu-meta">
+                  <span class="contact-menu-label">WhatsApp &middot; ${esc(SITE.coFounder.name)}</span>
+                  <span class="contact-menu-value">${esc(SITE.coFounder.phoneDisplay)}</span>
+                </span>
+              </a>
+              <a href="/contact/" class="contact-menu-footer">
+                <span>Open Project Inquiry Form</span>
+                ${ICONS.arrowRight}
+              </a>
+            </div>
+          </div>
           <a href="/contact/" class="btn btn-accent btn-sm masthead-cta">
             <span>Start Project</span>
             ${ICONS.arrowRight}
@@ -279,9 +313,13 @@ export function renderLayout({
             ${mobileCountryPills}
           </div>
         </div>
-        <div class="mobile-drawer-actions">
-          <a href="mailto:${SITE.email}" class="btn btn-secondary btn-sm">${ICONS.mail}<span>${SITE.email}</span></a>
-          <a href="${waLink("Hi EG Tech! Let's discuss my project.")}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">${ICONS.whatsapp}<span>WhatsApp ${SITE.phoneDisplay}</span></a>
+        <div class="mobile-contact-block">
+          <span class="field-sub">Contact Us</span>
+          <div class="mobile-drawer-actions">
+            <a href="mailto:${SITE.email}" class="btn btn-secondary btn-sm">${ICONS.mail}<span>${SITE.email}</span></a>
+            <a href="${waLink("Hi EG Tech! Let's discuss my project.")}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">${ICONS.whatsapp}<span>WhatsApp ${esc(SITE.phoneDisplay)}</span></a>
+            <a href="https://wa.me/${SITE.coFounder.whatsappNum}?text=${encodeURIComponent("Hi Ali! Let's discuss a project.")}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">${ICONS.whatsapp}<span>WhatsApp ${esc(SITE.coFounder.phoneDisplay)}</span></a>
+          </div>
         </div>
       </div>
     </div>

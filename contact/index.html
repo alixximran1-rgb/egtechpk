@@ -22,7 +22,7 @@
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jakarta-800.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jakarta-700.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-400.woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/main.css?v=c90527db" />
+  <link rel="stylesheet" href="../assets/css/main.css?v=17467467" />
   <script>(function(){try{var p=new URLSearchParams(location.search).get('country');var c=(p||localStorage.getItem('egtech_country')||'usa').toLowerCase();if(c==='uk'||c==='au'||c==='pk'){document.documentElement.dataset.pendingCurrency=c;}}catch(e){}})()</script>
   <noscript><style>html[data-pending-currency] [data-price-key]{visibility:visible!important}</style></noscript>
   <meta property="og:type" content="website" />
@@ -91,10 +91,44 @@
             </div>
           </div>
 
-          <a href="https://wa.me/923396201181?text=Hi%20EG%20Tech!%20Let's%20discuss%20my%20project." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm masthead-wa">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-            <span>WhatsApp</span>
-          </a>
+          <div class="contact-switcher" data-contact-switcher>
+            <button type="button" class="contact-trigger" data-contact-toggle aria-expanded="false" aria-label="Contact Us — Email and WhatsApp">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Contact Us</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="contact-menu" data-contact-menu role="region" aria-label="Direct contact details">
+              <div class="contact-menu-head">
+                <span>Contact Us</span>
+                <small>Under 4h reply</small>
+              </div>
+              <a href="mailto:hello@egtechpk.com" class="contact-menu-row">
+                <span class="contact-menu-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                <span class="contact-menu-meta">
+                  <span class="contact-menu-label">Email</span>
+                  <span class="contact-menu-value">hello@egtechpk.com</span>
+                </span>
+              </a>
+              <a href="https://wa.me/923396201181?text=Hi%20EG%20Tech!%20Let's%20discuss%20my%20project." target="_blank" rel="noopener" class="contact-menu-row is-wa">
+                <span class="contact-menu-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+                <span class="contact-menu-meta">
+                  <span class="contact-menu-label">WhatsApp &middot; Muhammad Hammad Rashid</span>
+                  <span class="contact-menu-value">+92 339 620 1181</span>
+                </span>
+              </a>
+              <a href="https://wa.me/923001691175?text=Hi%20Ali!%20Let's%20discuss%20a%20project." target="_blank" rel="noopener" class="contact-menu-row is-wa">
+                <span class="contact-menu-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+                <span class="contact-menu-meta">
+                  <span class="contact-menu-label">WhatsApp &middot; Ali Imran Naqvi</span>
+                  <span class="contact-menu-value">+92 300 169 1175</span>
+                </span>
+              </a>
+              <a href="../contact/" class="contact-menu-footer">
+                <span>Open Project Inquiry Form</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
           <a href="../contact/" class="btn btn-accent btn-sm masthead-cta">
             <span>Start Project</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -128,9 +162,13 @@
       </button>
           </div>
         </div>
-        <div class="mobile-drawer-actions">
-          <a href="mailto:hello@egtechpk.com" class="btn btn-secondary btn-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>hello@egtechpk.com</span></a>
-          <a href="https://wa.me/923396201181?text=Hi%20EG%20Tech!%20Let's%20discuss%20my%20project." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp +92 339 620 1181</span></a>
+        <div class="mobile-contact-block">
+          <span class="field-sub">Contact Us</span>
+          <div class="mobile-drawer-actions">
+            <a href="mailto:hello@egtechpk.com" class="btn btn-secondary btn-sm"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>hello@egtechpk.com</span></a>
+            <a href="https://wa.me/923396201181?text=Hi%20EG%20Tech!%20Let's%20discuss%20my%20project." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp +92 339 620 1181</span></a>
+            <a href="https://wa.me/923001691175?text=Hi%20Ali!%20Let's%20discuss%20a%20project." target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp +92 300 169 1175</span></a>
+          </div>
         </div>
       </div>
     </div>
@@ -468,6 +506,6 @@
   </div>
 
   <script src="../assets/js/data.js?v=19d21bba" defer></script>
-  <script src="../assets/js/app.js?v=a8c2dc97" defer></script>
+  <script src="../assets/js/app.js?v=a4efbdc2" defer></script>
 </body>
 </html>

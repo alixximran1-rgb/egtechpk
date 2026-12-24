@@ -119,7 +119,13 @@ const server = http.createServer((req, res) => {
 
   const ext = path.extname(filePath).toLowerCase();
   const isVersionedAsset = queryStr.includes('v=') || /\.(png|jpg|jpeg|webp|ico|svg|woff2)$/i.test(ext);
-  const cacheHeader = isVersionedAsset ? 'public, max-age=86400' : 'no-cache';
+  const cacheHeaders = isVersionedAsset
+    ? { 'Cache-Control': 'public, max-age=86400' }
+    : {
+        'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+        Pragma: 'no-cache',
+        Expires: '0',
+      };
 
   fs.readFile(filePath, (err, rawBuf) => {
     if (err) {
@@ -135,7 +141,7 @@ const server = http.createServer((req, res) => {
           res.writeHead(200, {
             'Content-Type': MIME[ext] || 'application/octet-stream',
             'Content-Length': rawBuf.length,
-            'Cache-Control': cacheHeader,
+            ...cacheHeaders,
           });
           res.end(rawBuf);
           return;
@@ -144,7 +150,7 @@ const server = http.createServer((req, res) => {
           'Content-Type': MIME[ext] || 'application/octet-stream',
           'Content-Encoding': 'gzip',
           'Content-Length': gzBuf.length,
-          'Cache-Control': cacheHeader,
+          ...cacheHeaders,
           Vary: 'Accept-Encoding',
         });
         res.end(gzBuf);
@@ -155,7 +161,7 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, {
       'Content-Type': MIME[ext] || 'application/octet-stream',
       'Content-Length': rawBuf.length,
-      'Cache-Control': cacheHeader,
+      ...cacheHeaders,
     });
     res.end(rawBuf);
   });
