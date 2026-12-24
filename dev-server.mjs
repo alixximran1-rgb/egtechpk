@@ -21,6 +21,7 @@ const MIME = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
 };
 
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.xml', '.txt', '.svg', '.webmanifest']);
@@ -117,7 +118,7 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = path.extname(filePath).toLowerCase();
-  const isVersionedAsset = queryStr.includes('v=') || /\.(png|jpg|jpeg|webp|ico|svg)$/i.test(ext);
+  const isVersionedAsset = queryStr.includes('v=') || /\.(png|jpg|jpeg|webp|ico|svg|woff2)$/i.test(ext);
   const cacheHeader = isVersionedAsset ? 'public, max-age=86400' : 'no-cache';
 
   fs.readFile(filePath, (err, rawBuf) => {

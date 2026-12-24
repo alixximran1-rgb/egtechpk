@@ -67,6 +67,7 @@
       }
     });
 
+    document.documentElement.removeAttribute('data-pending-currency');
     document.dispatchEvent(new CustomEvent('egtech:currencychange', { detail: cfg }));
   }
 

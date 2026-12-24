@@ -71,6 +71,13 @@ export function buildHomePage() {
         <span class="orb-one"></span>
         <span class="orb-two"></span>
         <span class="orb-three"></span>
+        <div class="geo-3d-stage">
+          <div class="geo-3d-ring geo-ring-1"></div>
+          <div class="geo-3d-ring geo-ring-2"></div>
+          <div class="geo-3d-cube">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
       </div>
       <div class="container">
         <div class="hero-minimal-grid">
@@ -102,7 +109,8 @@ export function buildHomePage() {
             </div>
           </div>
 
-          <div class="hero-demo-card hero-card-enter" data-hero-demo>
+          <div class="hero-3d-wrap">
+            <div class="hero-demo-card hero-card-enter" data-hero-demo>
             <div class="hdc-top">
               <div>
                 <strong>What We Build Most</strong>
@@ -189,6 +197,7 @@ export function buildHomePage() {
                   <strong data-voice-outcome>Appointment Confirmed · WhatsApp Reminder Sent</strong>
                 </div>
               </div>
+            </div>
             </div>
           </div>
         </div>

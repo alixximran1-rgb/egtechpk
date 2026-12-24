@@ -1,3 +1,56 @@
+/* Self-Hosted Local Webfonts (Zero External FOUT Flash) */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('../fonts/inter-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url('../fonts/inter-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../fonts/inter-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url('../fonts/jakarta-600.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: block;
+  src: url('../fonts/jakarta-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: block;
+  src: url('../fonts/jakarta-800.woff2') format('woff2');
+}
+
+html[data-pending-currency] [data-price-key] {
+  visibility: hidden;
+}
+
 :root {
   --bg: #FFFFFF;
   --surface: #F5F7FA;
@@ -3219,15 +3272,15 @@ button, input, textarea, select {
 
 .fx-ready .fx-item {
   opacity: 0;
-  transform: translate3d(0, 26px, 0) scale(0.97);
+  transform: perspective(900px) rotateX(8deg) translate3d(0, 26px, 0) scale(0.965);
   transition:
-    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms),
-    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms);
+    opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms),
+    transform 0.52s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger, 0ms);
 }
 
 .fx-ready .fx-item.is-in {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: perspective(900px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5077,6 +5130,8 @@ button, input, textarea, select {
   .orb-one,
   .orb-two,
   .orb-three,
+  .geo-3d-ring,
+  .geo-3d-cube,
   .page-hero::before,
   .cta-card-band,
   .founder-identity-pane,
@@ -5087,6 +5142,143 @@ button, input, textarea, select {
   .hero-rise,
   .hero-card-enter {
     animation: none !important;
+  }
+}
+
+/* Zero-Lag Pure-CSS 3D Wireframe Cube & Orbital Gyroscope */
+.geo-3d-stage {
+  position: absolute;
+  top: 28px;
+  right: 36px;
+  width: 180px;
+  height: 180px;
+  perspective: 720px;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+.geo-3d-ring {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(30, 68, 119, 0.22);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.geo-ring-1 {
+  animation: orbitSpinA 16s linear infinite;
+}
+
+.geo-ring-2 {
+  inset: 28px;
+  border-style: dashed;
+  border-color: rgba(37, 99, 235, 0.28);
+  animation: orbitSpinB 12s linear infinite;
+}
+
+.geo-3d-cube {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: cubeTumble 14s linear infinite;
+}
+
+.geo-3d-cube i {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgba(22, 43, 77, 0.28);
+  background: rgba(59, 130, 246, 0.05);
+  border-radius: 4px;
+}
+
+.geo-3d-cube i:nth-child(1) { transform: translateZ(23px); }
+.geo-3d-cube i:nth-child(2) { transform: rotateY(180deg) translateZ(23px); }
+.geo-3d-cube i:nth-child(3) { transform: rotateY(90deg) translateZ(23px); }
+.geo-3d-cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(23px); }
+.geo-3d-cube i:nth-child(5) { transform: rotateX(90deg) translateZ(23px); }
+.geo-3d-cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(23px); }
+
+@keyframes orbitSpinA {
+  from { transform: rotateX(68deg) rotateY(14deg) rotateZ(0deg); }
+  to { transform: rotateX(68deg) rotateY(14deg) rotateZ(360deg); }
+}
+
+@keyframes orbitSpinB {
+  from { transform: rotateX(-64deg) rotateY(22deg) rotateZ(360deg); }
+  to { transform: rotateX(-64deg) rotateY(22deg) rotateZ(0deg); }
+}
+
+@keyframes cubeTumble {
+  from { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  to { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+}
+
+/* 3D Depth Stack Wrapper & Inner Parallax Pop */
+.hero-3d-wrap {
+  position: relative;
+  perspective: 1200px;
+}
+
+.hero-3d-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 14px -12px -12px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(30, 68, 119, 0.14), rgba(59, 130, 246, 0.08));
+  border: 1px solid rgba(147, 197, 253, 0.55);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-demo-card {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+}
+
+.hero-demo-card:hover .hdc-top,
+.hero-demo-card:hover .wpb-price,
+.hero-demo-card:hover .vsc-call-stage {
+  transform: translate3d(0, 0, 14px);
+}
+
+.hero-demo-card .hdc-top,
+.hero-demo-card .wpb-price,
+.hero-demo-card .vsc-call-stage {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.offer-card {
+  transform-style: preserve-3d;
+}
+
+.offer-card:hover .offer-price,
+.offer-card:hover h3 {
+  transform: translate3d(0, -1px, 12px);
+}
+
+.offer-price,
+.offer-card h3 {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 1024px) {
+  .geo-3d-stage {
+    width: 120px;
+    height: 120px;
+    top: 10px;
+    right: 12px;
+    opacity: 0.45;
+  }
+
+  .hero-3d-wrap::before {
+    display: none;
   }
 }
 

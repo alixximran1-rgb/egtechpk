@@ -108,6 +108,13 @@ export function buildAboutPage() {
 
   const body = `
     <section class="page-hero about-hero-section">
+      <div class="geo-3d-stage" aria-hidden="true">
+        <div class="geo-3d-ring geo-ring-1"></div>
+        <div class="geo-3d-ring geo-ring-2"></div>
+        <div class="geo-3d-cube">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
       <div class="container">
         ${renderBreadcrumbs([{ label: 'Home', href: '/' }, { label: 'About' }])}
 
@@ -127,7 +134,8 @@ export function buildAboutPage() {
             </div>
           </div>
 
-          <aside class="studio-pulse-card">
+          <div class="hero-3d-wrap">
+            <aside class="studio-pulse-card">
             <div class="spc-head">
               <div>
                 <span class="spc-label">Studio Status &amp; Coverage</span>
@@ -168,7 +176,8 @@ export function buildAboutPage() {
               <span>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></span>
               <a href="/contact/">All Direct Numbers &rarr;</a>
             </div>
-          </aside>
+            </aside>
+          </div>
         </div>
       </div>
     </section>
