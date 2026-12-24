@@ -58,13 +58,34 @@ const pages = [
   { out: '404.html', sitemapSkip: true, data: buildNotFoundPage() },
 ];
 
+function rewriteRelativePaths(html, pageOut) {
+  const depth = pageOut.split('/').length - 1;
+  const relRoot = depth === 0 ? './' : '../'.repeat(depth);
+  const assetPrefix = pageOut === '404.html' ? '' : relRoot;
+  const metaTag = `<meta name="eg-base" content="${relRoot}" />`;
+  const notFoundBaseScript =
+    pageOut === '404.html'
+      ? `\n  <script>(function(){var b=location.pathname.indexOf('/egtechpk/')===0?'/egtechpk/':'/';var s=document.createElement('base');s.href=b;document.head.prepend(s);})()</script>`
+      : '';
+
+  return html
+    .replace('</title>', `</title>\n  ${metaTag}${notFoundBaseScript}`)
+    .replace(/\b(href|src)="\/([^"]*)"/g, (_full, attr, tail) => {
+      if (tail === '') {
+        return `${attr}="${pageOut === '404.html' ? './' : relRoot}"`;
+      }
+      return `${attr}="${assetPrefix}${tail}"`;
+    });
+}
+
 for (const page of pages) {
-  const html = renderLayout({
+  const rawHtml = renderLayout({
     ...page.data,
     cssHash,
     jsHash,
     dataHash,
   });
+  const html = rewriteRelativePaths(rawHtml, page.out);
   const target = path.join(ROOT, page.out);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, html, 'utf8');

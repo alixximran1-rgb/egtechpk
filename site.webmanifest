@@ -1,19 +1,19 @@
 {
   "name": "EG Tech — Software, Web & AI Engineering Studio",
   "short_name": "EG Tech",
-  "description": "Lahore-based software studio building enterprise websites, custom ERP/CRM software, Shopify stores, brand UI, and AI chatbots.",
-  "start_url": "/",
+  "description": "Lahore-based software studio building websites, custom dashboards, 24/7 AI phone calling & WhatsApp automation.",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#1d4ed8",
+  "theme_color": "#162B4D",
   "icons": [
     {
-      "src": "/assets/img/favicon-32.png",
+      "src": "assets/img/favicon-32.png",
       "sizes": "32x32",
       "type": "image/png"
     },
     {
-      "src": "/assets/img/apple-touch-icon.png",
+      "src": "assets/img/apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png"
     }

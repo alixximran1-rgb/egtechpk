@@ -1,6 +1,10 @@
 (function () {
   const WHATSAPP_NUM = '923396201181';
   const SITE_EMAIL = 'hello@egtechpk.com';
+  const metaBase = document.querySelector('meta[name="eg-base"]');
+  const BASE_PREFIX =
+    (metaBase && metaBase.getAttribute('content')) ||
+    (window.location.pathname.indexOf('/egtechpk/') === 0 ? '/egtechpk/' : './');
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer =
@@ -533,7 +537,7 @@
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line);">
             <span style="font-size:13px;color:var(--muted);">Typical Timeline: <strong style="color:var(--ink);">${escapeHtml(item.timeline.replace(/\s+typical build/i, ''))}</strong></span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn btn-accent btn-sm" href="/contact/?service=${encodeURIComponent(item.categoryLabel)}">Request Similar Build</a>
+              <a class="btn btn-accent btn-sm" href="${BASE_PREFIX}contact/?service=${encodeURIComponent(item.categoryLabel)}">Request Similar Build</a>
               <a class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent('Hi EG Tech! I viewed the ' + item.title + ' sample build and want to discuss a similar project.')}">Discuss on WhatsApp</a>
             </div>
           </div>
@@ -664,7 +668,8 @@
 
       if (contactLinkEl) {
         contactLinkEl.href =
-          '/contact/?service=' +
+          BASE_PREFIX +
+          'contact/?service=' +
           encodeURIComponent(svc.name) +
           '&budget=' +
           encodeURIComponent(totalLabel) +
@@ -1142,7 +1147,7 @@
       };
 
       try {
-        const res = await fetch('/api/contact.php', {
+        const res = await fetch(BASE_PREFIX + 'api/contact.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload),

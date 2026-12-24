@@ -133,7 +133,7 @@ export function buildHomePage() {
                   <li>Custom clean design tailored for phones &amp; desktops</li>
                   <li>Inquiry forms wired straight to your Email + WhatsApp</li>
                   <li>Google Search setup so local &amp; global buyers find you</li>
-                  <li>34% lower than agency rates &mdash; 100% yours on launch</li>
+                  <li>45% lower than agency rates &mdash; 100% yours on launch</li>
                 </ul>
                 <div class="wpb-foot">
                   <a href="/services/web-development/" class="inline-link">See Web Package Details &rarr;</a>
