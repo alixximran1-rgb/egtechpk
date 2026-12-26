@@ -1,11 +1,27 @@
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 4321);
+const HOST = process.env.HOST || undefined;
+
+function getLanUrls(port) {
+  const urls = [];
+  const nets = os.networkInterfaces();
+  for (const entries of Object.values(nets)) {
+    if (!entries) continue;
+    for (const info of entries) {
+      if (info.family === 'IPv4' && !info.internal) {
+        urls.push(`http://${info.address}:${port}/`);
+      }
+    }
+  }
+  return urls;
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -167,7 +183,11 @@ const server = http.createServer((req, res) => {
   });
 });
 
-// Listen on dual-stack (IPv6 ::1 + IPv4 127.0.0.1) so localhost resolves with zero Windows IPv6 fallback delay
-server.listen(PORT, () => {
-  console.log(`EG Tech dual-stack local server running at http://localhost:${PORT}/`);
+// Listen on dual-stack (IPv6 ::1 + IPv4 0.0.0.0) by default so both localhost and LAN IPs work
+server.listen(PORT, HOST, () => {
+  console.log(`EG Tech local server running:`);
+  console.log(`  Local:   http://localhost:${PORT}/`);
+  for (const url of getLanUrls(PORT)) {
+    console.log(`  Network: ${url}`);
+  }
 });

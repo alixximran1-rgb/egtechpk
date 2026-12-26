@@ -49,7 +49,6 @@ export function orgSchema() {
     description:
       'Lahore-based software and AI engineering studio building fast business websites, custom ERP/CRM software, 24/7 AI calling agents, WhatsApp automation, and online stores for global businesses.',
     email: SITE.email,
-    telephone: SITE.phone,
     foundingDate: '2026',
     founder: SITE.founders.map((f) => ({
       '@type': 'Person',
@@ -71,7 +70,6 @@ export function orgSchema() {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
-      telephone: SITE.phone,
       email: SITE.email,
       availableLanguage: ['English', 'Urdu'],
       areaServed: ['PK', 'US', 'GB', 'AU'],
@@ -127,6 +125,9 @@ export function renderLayout({
   dataHash,
   body,
   noindex = false,
+  isHome = false,
+  headExtra = '',
+  bodyEndExtra = '',
 }) {
   const canonicalUrl = `${SITE.url}${canonicalPath}`;
   const allSchemas = [
@@ -225,8 +226,10 @@ export function renderLayout({
   <meta name="twitter:description" content="${esc(ogDescription || description)}" />
   <meta name="twitter:image" content="${SITE.ogImage}" />
   ${schemaScripts}
+  ${headExtra}
 </head>
-<body>
+<body${isHome ? ' class="page-home"' : ''}>
+  <canvas id="cosmosBg" class="cosmos-bg-canvas" aria-hidden="true"></canvas>
   <header class="site-masthead" data-masthead>
     <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
     <div class="container">
@@ -266,25 +269,32 @@ export function renderLayout({
                 <span>Contact Us</span>
                 <small>Under 4h reply</small>
               </div>
-              <a href="mailto:${SITE.email}" class="contact-menu-row">
+              <a href="mailto:${SITE.founder.email}" class="contact-menu-row">
                 <span class="contact-menu-ico">${ICONS.mail}</span>
                 <span class="contact-menu-meta">
-                  <span class="contact-menu-label">Email</span>
-                  <span class="contact-menu-value">${SITE.email}</span>
+                  <span class="contact-menu-label">Mail &middot; ${esc(SITE.founder.name)}</span>
+                  <span class="contact-menu-value">${esc(SITE.founder.email)}</span>
                 </span>
               </a>
-              <a href="${waLink("Hi EG Tech! Let's discuss my project.")}" target="_blank" rel="noopener" class="contact-menu-row is-wa">
+              <a href="mailto:${SITE.coFounder.email}" class="contact-menu-row">
+                <span class="contact-menu-ico">${ICONS.mail}</span>
+                <span class="contact-menu-meta">
+                  <span class="contact-menu-label">Mail &middot; ${esc(SITE.coFounder.name)}</span>
+                  <span class="contact-menu-value">${esc(SITE.coFounder.email)}</span>
+                </span>
+              </a>
+              <a href="${waLink("Hi Hammad! Let's discuss my project.")}" target="_blank" rel="noopener" class="contact-menu-row is-wa">
                 <span class="contact-menu-ico">${ICONS.whatsapp}</span>
                 <span class="contact-menu-meta">
                   <span class="contact-menu-label">WhatsApp &middot; ${esc(SITE.founder.name)}</span>
-                  <span class="contact-menu-value">${esc(SITE.phoneDisplay)}</span>
+                  <span class="contact-menu-value">Direct WhatsApp Chat</span>
                 </span>
               </a>
               <a href="https://wa.me/${SITE.coFounder.whatsappNum}?text=${encodeURIComponent("Hi Ali! Let's discuss a project.")}" target="_blank" rel="noopener" class="contact-menu-row is-wa">
                 <span class="contact-menu-ico">${ICONS.whatsapp}</span>
                 <span class="contact-menu-meta">
                   <span class="contact-menu-label">WhatsApp &middot; ${esc(SITE.coFounder.name)}</span>
-                  <span class="contact-menu-value">${esc(SITE.coFounder.phoneDisplay)}</span>
+                  <span class="contact-menu-value">Direct WhatsApp Chat</span>
                 </span>
               </a>
               <a href="/contact/" class="contact-menu-footer">
@@ -317,9 +327,10 @@ export function renderLayout({
         <div class="mobile-contact-block">
           <span class="field-sub">Contact Us</span>
           <div class="mobile-drawer-actions">
-            <a href="mailto:${SITE.email}" class="btn btn-secondary btn-sm">${ICONS.mail}<span>${SITE.email}</span></a>
-            <a href="${waLink("Hi EG Tech! Let's discuss my project.")}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">${ICONS.whatsapp}<span>WhatsApp ${esc(SITE.phoneDisplay)}</span></a>
-            <a href="https://wa.me/${SITE.coFounder.whatsappNum}?text=${encodeURIComponent("Hi Ali! Let's discuss a project.")}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">${ICONS.whatsapp}<span>WhatsApp ${esc(SITE.coFounder.phoneDisplay)}</span></a>
+            <a href="mailto:${SITE.founder.email}" class="btn btn-secondary btn-sm">${ICONS.mail}<span>Mail &middot; Hammad</span></a>
+            <a href="mailto:${SITE.coFounder.email}" class="btn btn-secondary btn-sm">${ICONS.mail}<span>Mail &middot; Ali</span></a>
+            <a href="${waLink("Hi Hammad! Let's discuss my project.")}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">${ICONS.whatsapp}<span>WhatsApp &middot; Hammad</span></a>
+            <a href="https://wa.me/${SITE.coFounder.whatsappNum}?text=${encodeURIComponent("Hi Ali! Let's discuss a project.")}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">${ICONS.whatsapp}<span>WhatsApp &middot; Ali</span></a>
           </div>
         </div>
       </div>
@@ -352,7 +363,7 @@ export function renderLayout({
             <li><a href="/">Home</a></li>
             <li><a href="/services/">Services &amp; Pricing</a></li>
             <li><a href="/work/">Sample Builds</a></li>
-            <li><a href="/about/">About Studio</a></li>
+            <li><a href="/about/">About</a></li>
             <li><a href="/contact/">Contact &amp; Brief</a></li>
             <li><a href="/payments/">Payment Policy</a></li>
             <li><a href="/privacy-policy/">Privacy &amp; NDA</a></li>
@@ -369,8 +380,10 @@ export function renderLayout({
         <div>
           <div class="footer-col-title">Direct Contact</div>
           <ul class="footer-link-list">
-            <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
-            <li><a href="${waLink("Hi EG Tech! Let's discuss a project.")}" target="_blank" rel="noopener">WhatsApp ${SITE.phoneDisplay}</a></li>
+            <li><a href="mailto:${SITE.founder.email}">Mail &middot; ${SITE.founder.email}</a></li>
+            <li><a href="mailto:${SITE.coFounder.email}">Mail &middot; ${SITE.coFounder.email}</a></li>
+            <li><a href="${waLink("Hi Hammad! Let's discuss a project.")}" target="_blank" rel="noopener">WhatsApp &middot; ${esc(SITE.founder.name)}</a></li>
+            <li><a href="https://wa.me/${SITE.coFounder.whatsappNum}?text=${encodeURIComponent("Hi Ali! Let's discuss a project.")}" target="_blank" rel="noopener">WhatsApp &middot; ${esc(SITE.coFounder.name)}</a></li>
             <li><a href="${SITE.instagram}" target="_blank" rel="noopener">Instagram ${SITE.instagramHandle}</a></li>
             <li class="footer-meta-item">Lahore, Pakistan</li>
             <li class="footer-meta-item">100% Client IP &amp; Code Ownership</li>
@@ -389,6 +402,7 @@ export function renderLayout({
 
   <script src="/assets/js/data.js?v=${dataHash}" defer></script>
   <script src="/assets/js/app.js?v=${jsHash}" defer></script>
+  ${bodyEndExtra}
 </body>
 </html>`;
 }
@@ -661,7 +675,11 @@ export function renderCtaBand({
             </a>
             <a href="${waLink("Hi EG Tech! I'd like to discuss a project.")}" target="_blank" rel="noopener" class="btn btn-outline-light">
               ${ICONS.whatsapp}
-              <span>WhatsApp ${SITE.phoneDisplay}</span>
+              <span>WhatsApp</span>
+            </a>
+            <a href="mailto:${SITE.email}" class="btn btn-outline-light">
+              ${ICONS.mail}
+              <span>Mail</span>
             </a>
           </div>
         </div>

@@ -4,8 +4,8 @@
   "description": "Lahore-based software studio building websites, custom dashboards, 24/7 AI phone calling & WhatsApp automation.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#162B4D",
+  "background_color": "#04060F",
+  "theme_color": "#04060F",
   "icons": [
     {
       "src": "assets/img/favicon-32.png",

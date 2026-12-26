@@ -40,7 +40,7 @@ export function buildContactPage() {
         ${renderBreadcrumbs([{ label: 'Home', href: '/' }, { label: 'Contact' }])}
         <h1>Tell us what you are building &mdash; get a written scope within hours.</h1>
         <p class="hero-lead">
-          Submit your brief directly to <a href="mailto:${SITE.email}" class="inline-link">${SITE.email}</a> or build an instant WhatsApp message to <a href="${waLink('Hi EG Tech!')}" target="_blank" rel="noopener" class="inline-link">${SITE.phoneDisplay}</a>. Zero agency salespeople &mdash; direct engineering review.
+          Submit your brief directly via <a href="mailto:${SITE.email}" class="inline-link">Mail</a> or send an instant <a href="${waLink('Hi EG Tech!')}" target="_blank" rel="noopener" class="inline-link">WhatsApp</a> message. Zero agency salespeople &mdash; direct co-founder engineering review.
         </p>
       </div>
     </section>
@@ -131,24 +131,34 @@ export function buildContactPage() {
           <aside class="contact-side-stack">
             <div class="contact-info-box">
               <div class="cib-head">
-                <h3>Direct Studio Concierge</h3>
+                <h3>Direct Leadership Concierge</h3>
                 <span class="spc-sla-tag">&lt; 4h reply</span>
               </div>
               <div class="ci-row">
                 <span>Lahore Clock (PKT)</span>
                 <strong data-lahore-clock>Lahore (PKT)</strong>
               </div>
-              <div class="ci-row">
-                <span>Business Email</span>
-                <a href="mailto:${SITE.email}">${SITE.email}</a>
+              <div class="ci-founder-card">
+                <div class="ci-founder-meta">
+                  <strong>${esc(SITE.founder.name)}</strong>
+                  <span>${esc(SITE.founder.title)}</span>
+                </div>
+                <div class="ci-founder-tags">
+                  <a href="https://wa.me/${SITE.founder.whatsappNum}?text=${encodeURIComponent('Hi Hammad! I would like to discuss a project.')}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">${ICONS.whatsapp}<span>WhatsApp</span></a>
+                  <a href="mailto:${SITE.founder.email}" class="btn btn-secondary btn-sm">${ICONS.mail}<span>Mail</span></a>
+                </div>
+                <small class="ci-email-line">${esc(SITE.founder.email)}</small>
               </div>
-              <div class="ci-row">
-                <span>${esc(SITE.founder.name)}</span>
-                <a href="https://wa.me/${SITE.founder.whatsappNum}?text=${encodeURIComponent('Hi Hammad! I would like to discuss a project.')}" target="_blank" rel="noopener">${esc(SITE.founder.phoneDisplay)}</a>
-              </div>
-              <div class="ci-row">
-                <span>${esc(SITE.coFounder.name)} (AI &amp; Full-Stack)</span>
-                <a href="https://wa.me/${SITE.coFounder.whatsappNum}?text=${encodeURIComponent('Hi Ali! I would like to discuss an AI / full-stack project.')}" target="_blank" rel="noopener">${esc(SITE.coFounder.phoneDisplay)}</a>
+              <div class="ci-founder-card">
+                <div class="ci-founder-meta">
+                  <strong>${esc(SITE.coFounder.name)}</strong>
+                  <span>${esc(SITE.coFounder.title)}</span>
+                </div>
+                <div class="ci-founder-tags">
+                  <a href="https://wa.me/${SITE.coFounder.whatsappNum}?text=${encodeURIComponent('Hi Ali! I would like to discuss an AI / full-stack project.')}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">${ICONS.whatsapp}<span>WhatsApp</span></a>
+                  <a href="mailto:${SITE.coFounder.email}" class="btn btn-secondary btn-sm">${ICONS.mail}<span>Mail</span></a>
+                </div>
+                <small class="ci-email-line">${esc(SITE.coFounder.email)}</small>
               </div>
               <div class="ci-row">
                 <span>Instagram</span>
@@ -202,7 +212,7 @@ export function buildContactPage() {
     pageKey: 'contact',
     title: 'Contact EG Tech | Co-Founders Direct Email & WhatsApp',
     description:
-      'Contact EG Tech co-founders Muhammad Hammad Rashid (+92 339 620 1181) or Ali Imran Naqvi (+92 300 169 1175) or email hello@egtechpk.com.',
+      'Contact EG Tech co-founders Muhammad Hammad Rashid (hello@egtechpk.com) or Ali Imran Naqvi (ali.imrannaqvi.dev@gmail.com) via Mail or WhatsApp.',
     canonicalPath: '/contact/',
     schemas: [breadcrumbSchema, faqSchema],
     body,

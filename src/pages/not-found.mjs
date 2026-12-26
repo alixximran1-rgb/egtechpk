@@ -19,7 +19,8 @@ export function buildNotFoundPage() {
               <a href="/" class="btn btn-accent">Back to Home ${ICONS.arrowRight}</a>
               <a href="/services/" class="btn btn-secondary">Services &amp; Pricing</a>
               <a href="/work/" class="btn btn-secondary">Sample Builds</a>
-              <a href="${waLink("Hi EG Tech! Let's discuss my project.")}" target="_blank" rel="noopener" class="btn btn-whatsapp">${ICONS.whatsapp}<span>WhatsApp ${SITE.phoneDisplay}</span></a>
+              <a href="${waLink("Hi EG Tech! Let's discuss my project.")}" target="_blank" rel="noopener" class="btn btn-whatsapp">${ICONS.whatsapp}<span>WhatsApp</span></a>
+              <a href="mailto:${SITE.email}" class="btn btn-secondary">${ICONS.mail}<span>Mail</span></a>
             </div>
           </div>
         </div>

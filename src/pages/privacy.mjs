@@ -26,7 +26,7 @@ export function buildPrivacyPage() {
           <div class="legal-block">
             <h2>1. Information We Collect</h2>
             <p>
-              When you submit an inquiry via our Contact form or message us at ${SITE.email} or WhatsApp (${SITE.phoneDisplay}), we collect only the name, email address, company name, and project brief details you voluntarily provide to evaluate and deliver your project.
+              When you submit an inquiry via our Contact form or reach us via Mail (${SITE.email} / ${SITE.coFounder.email}) or WhatsApp, we collect only the name, email address, company name, and project brief details you voluntarily provide to evaluate and deliver your project.
             </p>
           </div>
 

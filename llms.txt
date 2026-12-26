@@ -2,8 +2,8 @@
 > Lahore-based co-founder-led software and AI engineering studio serving Pakistan, USA, UK, Australia, UAE, and worldwide clients.
 
 ## Co-Founders & Leadership
-- **Muhammad Hammad Rashid** — Co-Founder & Lead Software Architect (WhatsApp: +92 339 620 1181)
-- **Ali Imran Naqvi** — Co-Founder · AI Systems, Full-Stack Engineering & Automation (WhatsApp: +92 300 169 1175)
+- **Muhammad Hammad Rashid** — Co-Founder & Lead Software Architect (Mail: hello@egtechpk.com)
+- **Ali Imran Naqvi** — Co-Founder · AI Systems, Full-Stack Engineering & Automation (Mail: ali.imrannaqvi.dev@gmail.com)
 
 ## Core Services & Startup Pricing (US USD Default; UK GBP / AU AUD / Localized Pakistan PKR supported)
 - **Web Development** (From $399 US / Rs 35,000 PK, 1–3 weeks): Clean, fast business websites and landing funnels engineered for speed, Google search, and lead conversion. [https://egtechpk.com/services/web-development/]
@@ -27,8 +27,8 @@
 - Privacy & NDA Policy: https://egtechpk.com/privacy-policy/
 
 ## Contact
-- Email: hello@egtechpk.com
-- WhatsApp (Muhammad Hammad Rashid): +92 339 620 1181
-- WhatsApp (Ali Imran Naqvi — AI Systems & Full-Stack): +92 300 169 1175
+- Mail (Muhammad Hammad Rashid): hello@egtechpk.com
+- Mail (Ali Imran Naqvi — AI Systems & Full-Stack): ali.imrannaqvi.dev@gmail.com
+- WhatsApp: Direct chat links on https://egtechpk.com/contact/ and https://egtechpk.com/about/
 - Instagram: https://www.instagram.com/egtech_pk/
 - Location: Lahore, Pakistan

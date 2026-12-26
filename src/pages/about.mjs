@@ -23,7 +23,7 @@ export function buildAboutPage() {
     '@id': `https://egtechpk.com/#${f.id}`,
     name: f.name,
     jobTitle: f.title,
-    telephone: f.phone,
+    email: f.email,
     worksFor: { '@id': 'https://egtechpk.com/#organization' },
   }));
 
@@ -108,48 +108,64 @@ export function buildAboutPage() {
 
   const body = `
     <section class="page-hero about-hero-section">
-      <div class="geo-3d-stage" aria-hidden="true">
-        <div class="geo-3d-ring geo-ring-1"></div>
-        <div class="geo-3d-ring geo-ring-2"></div>
-        <div class="geo-3d-cube">
-          <i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-      </div>
       <div class="container">
         ${renderBreadcrumbs([{ label: 'Home', href: '/' }, { label: 'About' }])}
 
-        <div class="about-hero-split">
-          <div>
-            <h1>Two co-founders. Direct engineering. Zero agency layers.</h1>
-            <p class="hero-lead">
-              EG Tech is a Lahore software and AI engineering studio led directly by co-founders <strong>Muhammad Hammad Rashid</strong> and <strong>Ali Imran Naqvi</strong>. We partner with businesses across Pakistan, the UK, the US, UAE, and Australia to ship websites, custom software, AI phone calling, and workflow automation with 100% client ownership.
-            </p>
-            <div class="hero-cta-row">
-              <a href="/contact/" class="btn btn-accent">
-                <span>Start a Project Brief</span>
-                ${ICONS.arrowRight}
-              </a>
-              <a href="/work/" class="btn btn-secondary">Inspect Sample Builds</a>
-              <a href="/services/" class="btn btn-ghost">Compare Prices</a>
-            </div>
-          </div>
+        <h1>Muhammad Hammad Rashid &amp; Ali Imran Naqvi</h1>
+        <p class="hero-lead">
+          Direct engineering leadership from Lahore &mdash; shipping websites, custom software, AI voice calling, and workflow automation for businesses in Pakistan, the UK, the US, UAE, and Australia with 100% client ownership.
+        </p>
 
-          <div class="hero-3d-wrap">
-            <aside class="studio-pulse-card">
-            <div class="spc-head">
-              <div>
-                <span class="spc-label">Studio Status &amp; Coverage</span>
-                <strong>Lahore HQ &middot; Operating 7 Days</strong>
+        <div class="founders-spotlight-grid about-top-founders">
+          ${SITE.founders
+            .map(
+              (f) => `
+            <article class="founder-spotlight-card">
+              <div class="founder-card-head">
+                <span class="cofounder-title">${esc(f.title)}</span>
+                <h2>${esc(f.name)}</h2>
               </div>
-              <span class="spc-sla-tag">&lt; 4h SLA</span>
-            </div>
+              <p class="cofounder-spec">${esc(f.specialties)}</p>
+              <p class="cofounder-bio">${esc(f.bio)}</p>
+              <div class="founder-contact-tags">
+                <a href="https://wa.me/${f.whatsappNum}?text=${encodeURIComponent(`Hi ${f.name.split(' ')[0]}! I'd like to discuss a project.`)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+                  ${ICONS.whatsapp}
+                  <span>WhatsApp</span>
+                </a>
+                <a href="mailto:${esc(f.email)}" class="btn btn-secondary btn-sm">
+                  ${ICONS.mail}
+                  <span>Mail</span>
+                </a>
+              </div>
+            </article>`
+            )
+            .join('')}
+        </div>
 
-            <div class="spc-clock-row">
+        <div class="hero-cta-row" style="margin-top:24px;">
+          <a href="/contact/" class="btn btn-accent">
+            <span>Start a Project Brief</span>
+            ${ICONS.arrowRight}
+          </a>
+          <a href="/work/" class="btn btn-secondary">Inspect Sample Builds</a>
+          <a href="/services/" class="btn btn-ghost">Compare Prices</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container">
+        <div class="founder-spread">
+          <div class="founder-identity-pane">
+            <span class="founder-role-label">Global Availability &amp; Overlap</span>
+            <h2 style="margin-top:4px;">Direct daily collaboration across time zones.</h2>
+
+            <div class="spc-clock-row" style="margin-top:18px;">
               <span>Current Local Time (PKT)</span>
               <strong data-lahore-clock>Lahore (PKT)</strong>
             </div>
 
-            <div class="spc-regions-grid">
+            <div class="spc-regions-grid" style="margin-top:14px;">
               <div class="spc-region">
                 <span>United Kingdom</span>
                 <strong>London GMT+0 / BST</strong>
@@ -172,50 +188,9 @@ export function buildAboutPage() {
               </div>
             </div>
 
-            <div class="spc-foot">
-              <span>Email: <a href="mailto:${SITE.email}">${SITE.email}</a></span>
-              <a href="/contact/">All Direct Numbers &rarr;</a>
-            </div>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-surface">
-      <div class="container">
-        <div class="founder-spread">
-          <div class="founder-identity-pane">
-            <span class="founder-role-label">Co-Founder Leadership</span>
-            <h2 style="margin-top:4px;">Work directly with the co-founders building your project.</h2>
-
-            <div class="cofounders-list">
-              ${SITE.founders
-                .map(
-                  (f) => `
-                <article class="cofounder-item">
-                  <div class="cofounder-top">
-                    <div class="founder-seal" aria-hidden="true">${esc(f.initials)}</div>
-                    <div>
-                      <h3>${esc(f.name)}</h3>
-                      <span class="cofounder-title">${esc(f.title)}</span>
-                    </div>
-                  </div>
-                  <p class="cofounder-spec">${esc(f.specialties)}</p>
-                  <p class="cofounder-bio">${esc(f.bio)}</p>
-                  <div class="cofounder-actions">
-                    <a href="https://wa.me/${f.whatsappNum}?text=${encodeURIComponent(`Hi ${f.name.split(' ')[0]}! I saw EG Tech and would like to discuss a project.`)}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
-                      ${ICONS.whatsapp}
-                      <span>WhatsApp ${esc(f.phoneDisplay)}</span>
-                    </a>
-                  </div>
-                </article>`
-                )
-                .join('')}
-            </div>
-
             <div class="founder-direct-links">
-              <a href="mailto:${SITE.email}" class="btn btn-secondary btn-sm">${ICONS.mail}<span>${SITE.email}</span></a>
+              <a href="mailto:${SITE.founder.email}" class="btn btn-secondary btn-sm">${ICONS.mail}<span>Mail &middot; Hammad</span></a>
+              <a href="mailto:${SITE.coFounder.email}" class="btn btn-secondary btn-sm">${ICONS.mail}<span>Mail &middot; Ali</span></a>
             </div>
           </div>
 

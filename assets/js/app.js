@@ -140,21 +140,64 @@
     });
   });
 
-  /* ---------- Mobile Menu ---------- */
+  /* ---------- Mobile Menu & Spotlight Hero Hamburger Menu ---------- */
   const menuBtn = document.querySelector('[data-menu-toggle]');
   const drawer = document.querySelector('[data-mobile-drawer]');
+  const spMenuBtn = document.querySelector('[data-sp-menu-toggle]');
+  const spDrawer = document.querySelector('[data-sp-drawer]');
+
+  function closeMobileDrawer() {
+    if (menuBtn && drawer && drawer.classList.contains('is-open')) {
+      drawer.classList.remove('is-open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function closeSpDrawer() {
+    if (spMenuBtn && spDrawer && !spDrawer.hidden) {
+      spDrawer.hidden = true;
+      spMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+
   if (menuBtn && drawer) {
-    menuBtn.addEventListener('click', () => {
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const open = drawer.classList.toggle('is-open');
       menuBtn.setAttribute('aria-expanded', String(open));
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
-        drawer.classList.remove('is-open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      }
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMobileDrawer);
     });
   }
+
+  if (spMenuBtn && spDrawer) {
+    spMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = spDrawer.hidden;
+      spDrawer.hidden = !willOpen;
+      spMenuBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+    spDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeSpDrawer);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (drawer && menuBtn && !drawer.contains(e.target) && !menuBtn.contains(e.target)) {
+      closeMobileDrawer();
+    }
+    if (spDrawer && spMenuBtn && !spDrawer.contains(e.target) && !spMenuBtn.contains(e.target)) {
+      closeSpDrawer();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMobileDrawer();
+      closeSpDrawer();
+    }
+  });
 
   /* ---------- Scroll Progress & Header Elevation ---------- */
   const masthead = document.querySelector('[data-masthead]') || document.querySelector('.site-masthead');
@@ -164,6 +207,12 @@
     const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
     if (masthead) {
       masthead.classList.toggle('is-scrolled', scrollTop > 18);
+      if (document.body.classList.contains('page-home')) {
+        const revealAt = Math.max(260, window.innerHeight * 0.72);
+        const revealed = scrollTop > revealAt;
+        masthead.classList.toggle('is-revealed', revealed);
+        if (revealed) closeSpDrawer();
+      }
     }
     if (progressBar) {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -173,7 +222,184 @@
   }
   window.addEventListener('scroll', syncScrollChrome, { passive: true });
   window.addEventListener('resize', syncScrollChrome, { passive: true });
+  window.addEventListener('hashchange', syncScrollChrome);
+  window.addEventListener('load', syncScrollChrome);
   syncScrollChrome();
+
+  /* ---------- Lively Cosmic Starfield & Nebula Canvas Backdrop ---------- */
+  const cosmosCanvas = document.getElementById('cosmosBg');
+  if (cosmosCanvas && cosmosCanvas.getContext) {
+    const ctx = cosmosCanvas.getContext('2d');
+    const isHomePage = document.body.classList.contains('page-home');
+    let cw = 0;
+    let ch = 0;
+    let cdpr = 1;
+    let targetPx = 0;
+    let targetPy = 0;
+    let curPx = 0;
+    let curPy = 0;
+    let cosmosRaf = 0;
+
+    const STAR_COLORS = ['#EAF3FF', '#CFE2FF', '#9FE0FF', '#AECBFF'];
+    const stars = Array.from({ length: 135 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.55 + Math.random() * 1.45,
+      depth: 0.2 + Math.random() * 0.8,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.7 + Math.random() * 1.6,
+      vx: (Math.random() - 0.5) * 0.004,
+      vy: -(0.002 + Math.random() * 0.006),
+      color: STAR_COLORS[i % STAR_COLORS.length],
+    }));
+
+    const motes = Array.from({ length: 26 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 1.8 + Math.random() * 3.4,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.35 + Math.random() * 0.55,
+      vx: (Math.random() - 0.5) * 0.012,
+      vy: -(0.005 + Math.random() * 0.012),
+      alpha: 0.07 + Math.random() * 0.14,
+    }));
+
+    function resizeCosmos() {
+      cdpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      cosmosCanvas.width = Math.max(1, Math.floor(cw * cdpr));
+      cosmosCanvas.height = Math.max(1, Math.floor(ch * cdpr));
+      ctx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+    }
+
+    if (finePointer && !prefersReducedMotion) {
+      window.addEventListener('pointermove', (e) => {
+        targetPx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+        targetPy = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+      }, { passive: true });
+    }
+
+    function drawCosmosFrame(nowMs, dtSec) {
+      const t = nowMs * 0.001;
+      const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      const activeRatio = isHomePage ? Math.min(1, Math.max(0, (scrollY - ch * 0.4) / (ch * 0.4))) : 1;
+      cosmosCanvas.style.opacity = isHomePage ? activeRatio.toFixed(3) : '1';
+      if (activeRatio <= 0.01) return;
+
+      curPx += (targetPx - curPx) * 0.04;
+      curPy += (targetPy - curPy) * 0.04;
+
+      ctx.clearRect(0, 0, cw, ch);
+
+      // Drifting cosmic nebula clouds aligned to Vortex palette
+      const scrollShift = (scrollY * 0.08) % (ch * 0.6);
+      const neb1X = cw * (0.82 + Math.sin(t * 0.08) * 0.07) - curPx * 28;
+      const neb1Y = ch * (0.16 + Math.cos(t * 0.07) * 0.06) - curPy * 22 - scrollShift * 0.15;
+      const g1 = ctx.createRadialGradient(neb1X, neb1Y, 0, neb1X, neb1Y, Math.max(cw, ch) * 0.56);
+      g1.addColorStop(0, 'rgba(58, 120, 255, 0.16)');
+      g1.addColorStop(0.45, 'rgba(22, 33, 63, 0.24)');
+      g1.addColorStop(1, 'rgba(4, 6, 15, 0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, cw, ch);
+
+      const neb2X = cw * (0.16 + Math.cos(t * 0.06) * 0.06) + curPx * 20;
+      const neb2Y = ch * (0.82 + Math.sin(t * 0.09) * 0.05) + curPy * 18;
+      const g2 = ctx.createRadialGradient(neb2X, neb2Y, 0, neb2X, neb2Y, Math.max(cw, ch) * 0.5);
+      g2.addColorStop(0, 'rgba(159, 224, 255, 0.08)');
+      g2.addColorStop(0.42, 'rgba(22, 33, 63, 0.28)');
+      g2.addColorStop(1, 'rgba(4, 6, 15, 0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Subtle slow orbital light ring behind upper-right header region
+      const ringX = cw * 0.78 - curPx * 14;
+      const ringY = ch * 0.28 - curPy * 14;
+      ctx.save();
+      ctx.translate(ringX, ringY);
+      ctx.rotate(t * 0.035);
+      ctx.strokeStyle = 'rgba(174, 203, 255, 0.05)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, Math.min(cw, ch) * 0.34, Math.min(cw, ch) * 0.18, 0.42, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // Twinkling background starfield
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        if (!prefersReducedMotion && dtSec > 0) {
+          s.x = (s.x + s.vx * dtSec + 1) % 1;
+          s.y = (s.y + s.vy * dtSec + 1) % 1;
+        }
+        const px = ((s.x * cw - curPx * 22 * s.depth - scrollY * 0.04 * s.depth) % cw + cw) % cw;
+        const py = ((s.y * ch - curPy * 18 * s.depth - scrollY * 0.07 * s.depth) % ch + ch) % ch;
+        const tw = 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+
+        ctx.globalAlpha = tw * 0.78;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(px, py, s.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (s.r > 1.45 && tw > 0.7) {
+          ctx.globalAlpha = (tw - 0.7) * 0.45;
+          ctx.beginPath();
+          ctx.arc(px, py, s.r * 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Soft drifting foreground dust motes
+      for (let i = 0; i < motes.length; i++) {
+        const m = motes[i];
+        if (!prefersReducedMotion && dtSec > 0) {
+          m.x = (m.x + (m.vx + Math.sin(t * 0.4 + m.phase) * 0.005) * dtSec + 1) % 1;
+          m.y = (m.y + m.vy * dtSec + 1) % 1;
+        }
+        const mx = ((m.x * cw - curPx * 38) % cw + cw) % cw;
+        const my = ((m.y * ch - curPy * 32 - scrollY * 0.1) % ch + ch) % ch;
+        const pulse = 0.5 + 0.5 * Math.sin(t * m.speed + m.phase);
+        const mg = ctx.createRadialGradient(mx, my, 0, mx, my, m.r * 3.2);
+        mg.addColorStop(0, `rgba(188, 214, 255, ${(m.alpha * pulse).toFixed(3)})`);
+        mg.addColorStop(1, 'rgba(188, 214, 255, 0)');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = mg;
+        ctx.beginPath();
+        ctx.arc(mx, my, m.r * 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    let lastCosmosMs = performance.now();
+    function tickCosmos(nowMs) {
+      cosmosRaf = 0;
+      if (document.hidden || prefersReducedMotion) return;
+      const dt = Math.min(0.05, (nowMs - lastCosmosMs) / 1000);
+      lastCosmosMs = nowMs;
+      drawCosmosFrame(nowMs, dt);
+      cosmosRaf = requestAnimationFrame(tickCosmos);
+    }
+
+    resizeCosmos();
+    window.addEventListener('resize', () => {
+      resizeCosmos();
+      if (prefersReducedMotion) drawCosmosFrame(performance.now(), 0);
+    }, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !prefersReducedMotion && !cosmosRaf) {
+        lastCosmosMs = performance.now();
+        cosmosRaf = requestAnimationFrame(tickCosmos);
+      }
+    });
+
+    if (prefersReducedMotion) {
+      drawCosmosFrame(performance.now(), 0);
+    } else {
+      cosmosRaf = requestAnimationFrame(tickCosmos);
+    }
+  }
 
   /* ---------- Hero Pointer Spotlight ---------- */
   document.querySelectorAll('.hero-minimal, .hero-canvas, .hero-editorial, .page-hero').forEach((heroEl) => {
@@ -195,79 +421,34 @@
     });
   });
 
-  /* ---------- Subtle 3D Card Tilt & Specular Sheen ---------- */
+  /* ---------- Refined Pointer Specular Sheen on Glass Surfaces ---------- */
   if (finePointer && !prefersReducedMotion) {
-    const tiltTargets = document.querySelectorAll(
-      '.hero-demo-card, .voice-sim-card, .offer-card, .cofounder-item, .sandbox-console, .workbench-card, .configurator-ledger, .showcase-card, .case-preview-pane, .studio-pulse-card, .bento-card'
+    const sheenTargets = document.querySelectorAll(
+      '.hero-demo-card, .offer-card, .founder-spotlight-card, .sandbox-console, .configurator-ledger, .case-preview-pane, .service-deep-card, .retainer-card, .bundle-card, .rail-card, .milestone-card, .policy-card, .principle-cell'
     );
-    tiltTargets.forEach((card) => {
+    sheenTargets.forEach((card) => {
       let rafId = 0;
-      let rx = 0;
-      let ry = 0;
       let gx = 50;
       let gy = 20;
 
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
-        const px = (e.clientX - rect.left) / Math.max(1, rect.width);
-        const py = (e.clientY - rect.top) / Math.max(1, rect.height);
-        ry = (px - 0.5) * 8.5;
-        rx = (0.5 - py) * 7.2;
-        gx = px * 100;
-        gy = py * 100;
+        gx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+        gy = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
         if (!rafId) {
           rafId = requestAnimationFrame(() => {
-            card.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-            card.style.setProperty('--ry', ry.toFixed(2) + 'deg');
             card.style.setProperty('--gx', gx.toFixed(1) + '%');
             card.style.setProperty('--gy', gy.toFixed(1) + '%');
             rafId = 0;
           });
         }
       });
-
-      card.addEventListener('pointerleave', () => {
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-      });
-    });
-
-    /* ---------- Magnetic Buttons & Click Ripples ---------- */
-    document.querySelectorAll('.btn-accent, .btn-white').forEach((btn) => {
-      btn.addEventListener('pointermove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const mx = (e.clientX - r.left - r.width / 2) * 0.26;
-        const my = (e.clientY - r.top - r.height / 2) * 0.26;
-        btn.style.setProperty('--mag-x', mx.toFixed(2) + 'px');
-        btn.style.setProperty('--mag-y', my.toFixed(2) + 'px');
-      });
-      btn.addEventListener('pointerleave', () => {
-        btn.style.setProperty('--mag-x', '0px');
-        btn.style.setProperty('--mag-y', '0px');
-      });
-    });
-  }
-
-  if (!prefersReducedMotion) {
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('.btn');
-      if (!btn) return;
-      const rect = btn.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
-      const ripple = document.createElement('span');
-      ripple.className = 'btn-ripple';
-      ripple.style.width = size + 'px';
-      ripple.style.height = size + 'px';
-      ripple.style.left = e.clientX - rect.left - size / 2 + 'px';
-      ripple.style.top = e.clientY - rect.top - size / 2 + 'px';
-      btn.appendChild(ripple);
-      ripple.addEventListener('animationend', () => ripple.remove());
     });
   }
 
   /* ---------- Safe Scroll Reveals & Number Count-Up ---------- */
   const fxTargets = document.querySelectorAll(
-    '.offer-card, .navy-quote-card, .cofounder-item, .sprint-tab, .spc-region, .policy-card, .faq-row, .studio-stage, .bento-card, .case-study-row, .founder-spread, .sprint-scrubber, .payment-explorer, .milestone-explorer, .service-ledger-row, .showcase-card, .principle-cell, .process-step, .editorial-quote, .pillar-row, .retainer-card, .bundle-card, .rail-card, .milestone-card, .other-service-card, .service-deep-card'
+    '.section-header-split, .offer-card, .navy-quote-card, .founder-spotlight-card, .sprint-tab, .spc-region, .policy-card, .faq-row, .case-study-row, .founder-spread, .sprint-scrubber, .payment-explorer, .milestone-explorer, .service-ledger-row, .showcase-card, .principle-cell, .retainer-card, .bundle-card, .rail-card, .milestone-card, .other-service-card, .service-deep-card, .stack-matrix-card, .config-block, .configurator-ledger, .contact-form-panel, .contact-info-box, .wa-preview-box, .contact-next-box, .service-spec-aside, .detail-list-card, .detail-side-box, .readiness-ledger, .rate-table-wrap, .legal-prose-card, .cta-card-band'
   );
   if (fxTargets.length && !prefersReducedMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('fx-ready');
@@ -1246,12 +1427,12 @@
     }
     if (/nda|owner|ownership|ip|source code|git|founder|cofounder|hammad|ali|imran|naqvi/.test(q)) {
       parts.push(
-        'Every project includes 100% client code & IP ownership, mutual NDAs, and direct collaboration with co-founders Muhammad Hammad Rashid (+92 339 620 1181) and Ali Imran Naqvi — AI Systems & Full-Stack (+92 300 169 1175).'
+        'Every project includes 100% client code & IP ownership, mutual NDAs, and direct collaboration with co-founders Muhammad Hammad Rashid (hello@egtechpk.com) and Ali Imran Naqvi (ali.imrannaqvi.dev@gmail.com) via WhatsApp or Mail.'
       );
     }
 
     if (parts.length > 0) return parts.join(' ');
-    return 'Send this project idea via the Contact page or WhatsApp Hammad (+92 339 620 1181) / Ali (+92 300 169 1175) for a fixed quote in ' + cfg.code + '.';
+    return 'Send this project idea via the Contact page, Mail (hello@egtechpk.com / ali.imrannaqvi.dev@gmail.com), or WhatsApp for a fixed quote in ' + cfg.code + '.';
   }
 
   const sandboxMap = {
