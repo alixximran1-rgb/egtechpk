@@ -285,8 +285,7 @@
     let cosmosRaf = 0;
 
     const STAR_COLORS = ['#EAF3FF', '#CFE2FF', '#9FE0FF', '#AECBFF'];
-    const isMobileBg = window.innerWidth <= 820;
-    const starCount = isMobileBg ? 72 : 145;
+    const starCount = window.innerWidth <= 820 ? 92 : 145;
     const stars = Array.from({ length: starCount }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
@@ -303,7 +302,7 @@
 
     const fgNodes = stars.filter((s) => s.depth > 0.54);
 
-    const motes = Array.from({ length: isMobileBg ? 18 : 28 }, () => ({
+    const motes = Array.from({ length: 28 }, () => ({
       x: Math.random(),
       y: Math.random(),
       r: 2.0 + Math.random() * 3.6,
@@ -314,42 +313,8 @@
       alpha: 0.08 + Math.random() * 0.15,
     }));
 
-    // Pre-rendered radial glow sprites eliminate ~30 createRadialGradient() calls per frame
-    function makeGlowSprite(size, stops) {
-      const c = document.createElement('canvas');
-      c.width = size;
-      c.height = size;
-      const gctx = c.getContext('2d');
-      const half = size * 0.5;
-      const grad = gctx.createRadialGradient(half, half, 0, half, half, half);
-      for (let i = 0; i < stops.length; i++) grad.addColorStop(stops[i][0], stops[i][1]);
-      gctx.fillStyle = grad;
-      gctx.fillRect(0, 0, size, size);
-      return c;
-    }
-
-    const moteSprite = makeGlowSprite(64, [
-      [0, 'rgba(188, 214, 255, 1)'],
-      [1, 'rgba(188, 214, 255, 0)'],
-    ]);
-    const beaconSprite = makeGlowSprite(48, [
-      [0, 'rgba(234, 243, 255, 1)'],
-      [0.4, `rgba(${theme.lineRgb}, 0.46)`],
-      [1, `rgba(${theme.lineRgb}, 0)`],
-    ]);
-    const nebSprite1 = makeGlowSprite(256, [
-      [0, theme.nebA],
-      [0.45, 'rgba(20, 33, 66, 0.28)'],
-      [1, 'rgba(4, 6, 15, 0)'],
-    ]);
-    const nebSprite2 = makeGlowSprite(256, [
-      [0, theme.nebB],
-      [0.44, 'rgba(18, 30, 58, 0.28)'],
-      [1, 'rgba(4, 6, 15, 0)'],
-    ]);
-
     function resizeCosmos() {
-      cdpr = window.innerWidth <= 820 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      cdpr = Math.min(window.devicePixelRatio || 1, 1.75);
       cw = window.innerWidth;
       ch = window.innerHeight;
       cosmosCanvas.width = Math.max(1, Math.floor(cw * cdpr));
@@ -377,15 +342,19 @@
       ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Orbiting telemetry satellite beacon along the ring (cached sprite)
+      // Orbiting telemetry satellite beacon along the ring
       const sx = Math.cos(rotPhase) * rx;
       const sy = Math.sin(rotPhase) * ry;
-      ctx.globalAlpha = Math.min(1, alpha * 5.2);
-      ctx.drawImage(beaconSprite, sx - 12, sy - 12, 24, 24);
+      const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 12);
+      sg.addColorStop(0, `rgba(234, 243, 255, ${(alpha * 5.2).toFixed(3)})`);
+      sg.addColorStop(0.4, `rgba(${theme.lineRgb}, ${(alpha * 2.4).toFixed(3)})`);
+      sg.addColorStop(1, `rgba(${theme.lineRgb}, 0)`);
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 12, 0, Math.PI * 2);
+      ctx.fill();
       ctx.restore();
     }
-
-    cosmosCanvas.style.opacity = '1';
 
     function drawCosmosFrame(nowMs, dtSec) {
       const t = nowMs * 0.001;
@@ -397,22 +366,32 @@
       }
       scrollWarpVel *= Math.exp(-4.5 * Math.max(0.001, dtSec));
 
+      cosmosCanvas.style.opacity = '1';
+
       curPx += (targetPx - curPx) * 0.05;
       curPy += (targetPy - curPy) * 0.05;
 
       ctx.clearRect(0, 0, cw, ch);
 
-      // Page-themed drifting cosmic nebula clouds (pre-rendered offscreen sprites)
+      // Page-themed drifting cosmic nebula clouds
       const scrollShift = (scrollY * 0.12) % (ch * 0.7);
-      const nebSpan1 = Math.max(cw, ch) * 0.58;
       const neb1X = cw * (0.80 + Math.sin(t * 0.11) * 0.08) - curPx * 32;
       const neb1Y = ch * (0.18 + Math.cos(t * 0.09) * 0.07) - curPy * 24 - scrollShift * 0.18;
-      ctx.drawImage(nebSprite1, neb1X - nebSpan1, neb1Y - nebSpan1, nebSpan1 * 2, nebSpan1 * 2);
+      const g1 = ctx.createRadialGradient(neb1X, neb1Y, 0, neb1X, neb1Y, Math.max(cw, ch) * 0.58);
+      g1.addColorStop(0, theme.nebA);
+      g1.addColorStop(0.45, 'rgba(20, 33, 66, 0.28)');
+      g1.addColorStop(1, 'rgba(4, 6, 15, 0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, cw, ch);
 
-      const nebSpan2 = Math.max(cw, ch) * 0.52;
       const neb2X = cw * (0.16 + Math.cos(t * 0.08) * 0.07) + curPx * 24;
       const neb2Y = ch * (0.80 + Math.sin(t * 0.10) * 0.06) + curPy * 20;
-      ctx.drawImage(nebSprite2, neb2X - nebSpan2, neb2Y - nebSpan2, nebSpan2 * 2, nebSpan2 * 2);
+      const g2 = ctx.createRadialGradient(neb2X, neb2Y, 0, neb2X, neb2Y, Math.max(cw, ch) * 0.52);
+      g2.addColorStop(0, theme.nebB);
+      g2.addColorStop(0.44, 'rgba(18, 30, 58, 0.28)');
+      g2.addColorStop(1, 'rgba(4, 6, 15, 0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, cw, ch);
 
       // Orbital light rings with travelling telemetry beacons
       const ringX = cw * 0.76 - curPx * 18;
@@ -472,14 +451,10 @@
         }
       }
 
-      // Interactive Constellation Network Filaments (batched by alpha bucket to avoid ~100 separate strokes)
+      // Interactive Constellation Network Filaments between Foreground Nodes
       const linkDist = cw <= 820 ? 105 : 138;
       const linkDistSq = linkDist * linkDist;
-      const buckets = [
-        { alpha: 0.045, segs: [] },
-        { alpha: 0.095, segs: [] },
-        { alpha: 0.175, segs: [] },
-      ];
+      ctx.lineWidth = 0.85;
       for (let i = 0; i < fgNodes.length; i++) {
         const a = fgNodes[i];
         const pdx = a.px - pointerScreenX;
@@ -492,26 +467,18 @@
           const dSq = dx * dx + dy * dy;
           if (dSq < linkDistSq) {
             const k = 1 - Math.sqrt(dSq) / linkDist;
-            const bIdx = nearPointer || k > 0.66 ? 2 : k > 0.33 ? 1 : 0;
-            buckets[bIdx].segs.push(a.px, a.py, b.px, b.py);
+            const boost = nearPointer ? 0.22 : 0.11;
+            ctx.strokeStyle = `rgba(${theme.lineRgb}, ${(k * boost).toFixed(3)})`;
+            ctx.globalAlpha = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.px, a.py);
+            ctx.lineTo(b.px, b.py);
+            ctx.stroke();
           }
         }
       }
-      ctx.lineWidth = 0.85;
-      ctx.globalAlpha = 1;
-      for (let bi = 0; bi < buckets.length; bi++) {
-        const segs = buckets[bi].segs;
-        if (!segs.length) continue;
-        ctx.strokeStyle = `rgba(${theme.lineRgb}, ${buckets[bi].alpha})`;
-        ctx.beginPath();
-        for (let si = 0; si < segs.length; si += 4) {
-          ctx.moveTo(segs[si], segs[si + 1]);
-          ctx.lineTo(segs[si + 2], segs[si + 3]);
-        }
-        ctx.stroke();
-      }
 
-      // Soft drifting foreground dust motes (cached sprite drawImage)
+      // Soft drifting foreground dust motes
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i];
         if (!prefersReducedMotion && dtSec > 0) {
@@ -521,24 +488,26 @@
         const mx = ((m.x * cw - curPx * 42) % cw + cw) % cw;
         const my = ((m.y * ch - curPy * 34 - scrollY * 0.14) % ch + ch) % ch;
         const pulse = 0.5 + 0.5 * Math.sin(t * m.speed + m.phase);
-        const rad = m.r * 3.4;
-        ctx.globalAlpha = m.alpha * pulse;
-        ctx.drawImage(moteSprite, mx - rad, my - rad, rad * 2, rad * 2);
+        const mg = ctx.createRadialGradient(mx, my, 0, mx, my, m.r * 3.4);
+        mg.addColorStop(0, `rgba(188, 214, 255, ${(m.alpha * pulse).toFixed(3)})`);
+        mg.addColorStop(1, 'rgba(188, 214, 255, 0)');
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = mg;
+        ctx.beginPath();
+        ctx.arc(mx, my, m.r * 3.4, 0, Math.PI * 2);
+        ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
 
-    const mobileFrameMinMs = isMobileBg ? 33 : 0; // ~30fps ambient starfield on mobile halves compositor blur cost
     let lastCosmosMs = performance.now();
     function tickCosmos(nowMs) {
       cosmosRaf = 0;
       if (document.hidden || prefersReducedMotion) return;
-      cosmosRaf = requestAnimationFrame(tickCosmos);
-      const elapsed = nowMs - lastCosmosMs;
-      if (mobileFrameMinMs && elapsed < mobileFrameMinMs) return;
-      const dt = Math.min(0.05, elapsed / 1000);
+      const dt = Math.min(0.05, (nowMs - lastCosmosMs) / 1000);
       lastCosmosMs = nowMs;
       drawCosmosFrame(nowMs, dt);
+      cosmosRaf = requestAnimationFrame(tickCosmos);
     }
 
     resizeCosmos();
@@ -556,22 +525,7 @@
     if (prefersReducedMotion) {
       drawCosmosFrame(performance.now(), 0);
     } else {
-      // Start ambient background after initial paint & interactivity settle
-      const startCosmos = () => {
-        if ('requestIdleCallback' in window) {
-          window.requestIdleCallback(() => {
-            lastCosmosMs = performance.now();
-            cosmosRaf = requestAnimationFrame(tickCosmos);
-          }, { timeout: 600 });
-        } else {
-          setTimeout(() => {
-            lastCosmosMs = performance.now();
-            cosmosRaf = requestAnimationFrame(tickCosmos);
-          }, 180);
-        }
-      };
-      if (document.readyState === 'complete') startCosmos();
-      else window.addEventListener('load', startCosmos, { once: true });
+      cosmosRaf = requestAnimationFrame(tickCosmos);
     }
   }
 

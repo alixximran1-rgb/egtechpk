@@ -28,79 +28,7 @@ function hashFile(filePath) {
   return crypto.createHash('md5').update(buf).digest('hex').slice(0, 8);
 }
 
-// Safe CSS minifier: strips comments & collapses whitespace outside quoted strings
-// while keeping operator spacing inside calc()/clamp()/min()/max() intact.
-function minifyCss(css) {
-  let out = '';
-  let i = 0;
-  const len = css.length;
-  let inQuote = '';
-  let pendingSpace = false;
-
-  while (i < len) {
-    const ch = css[i];
-    const next = css[i + 1];
-
-    if (inQuote) {
-      out += ch;
-      if (ch === '\\' && i + 1 < len) {
-        out += next;
-        i += 2;
-        continue;
-      }
-      if (ch === inQuote) inQuote = '';
-      i++;
-      continue;
-    }
-
-    if (ch === '"' || ch === "'") {
-      if (pendingSpace) { out += ' '; pendingSpace = false; }
-      inQuote = ch;
-      out += ch;
-      i++;
-      continue;
-    }
-
-    if (ch === '/' && next === '*') {
-      i += 2;
-      while (i < len && !(css[i] === '*' && css[i + 1] === '/')) i++;
-      i += 2;
-      continue;
-    }
-
-    if (ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n') {
-      pendingSpace = true;
-      i++;
-      continue;
-    }
-
-    if (pendingSpace) {
-      const prev = out[out.length - 1] || '';
-      const dropSpace =
-        !prev ||
-        prev === '{' || prev === '}' || prev === ';' || prev === ':' || prev === ',' || prev === '(' || prev === '[' ||
-        ch === '{' || ch === '}' || ch === ';' || ch === ',' || ch === ')' || ch === ']';
-      // Preserve space after ':' only if needed? No, 'color:red' is valid; keep space before '+'/'-' for calc()
-      if (!dropSpace || ch === '+' || ch === '-' || prev === '+' || prev === '-') {
-        // Only keep space around '+'/'-' inside expressions (when preceded/followed carefully)
-        if (!dropSpace) out += ' ';
-        else if ((ch === '+' || ch === '-' || prev === '+' || prev === '-') && prev !== '(' && prev !== '{' && prev !== ';' && prev !== ':' && prev !== ',' && ch !== ',' && ch !== ';' && ch !== ')') {
-          out += ' ';
-        }
-      }
-      pendingSpace = false;
-    }
-
-    if (ch === '}' && out[out.length - 1] === ';') {
-      out = out.slice(0, -1);
-    }
-    out += ch;
-    i++;
-  }
-  return out;
-}
-
-// 1. Write shared runtime data bundle (assets/js/data.js) + minified stylesheet (assets/css/main.min.css)
+// 1. Write shared runtime data bundle (assets/js/data.js)
 const dataJsContent = `window.__DEMO_DATA__ = ${JSON.stringify(DEMOS)};
 window.__ESTIMATOR__ = ${JSON.stringify(ESTIMATOR)};
 window.__CURRENCIES__ = ${JSON.stringify(CURRENCIES)};
@@ -108,19 +36,13 @@ window.__CURRENCIES__ = ${JSON.stringify(CURRENCIES)};
 const dataJsPath = path.join(ROOT, 'assets', 'js', 'data.js');
 fs.writeFileSync(dataJsPath, dataJsContent, 'utf8');
 
-const rawCssPath = path.join(ROOT, 'assets', 'css', 'main.css');
-const minCssPath = path.join(ROOT, 'assets', 'css', 'main.min.css');
-const minCssContent = minifyCss(fs.readFileSync(rawCssPath, 'utf8'));
-fs.writeFileSync(minCssPath, minCssContent, 'utf8');
-
-const cssHash = hashFile(minCssPath);
+const cssHash = hashFile(path.join(ROOT, 'assets', 'css', 'main.css'));
 const jsHash = hashFile(path.join(ROOT, 'assets', 'js', 'app.js'));
 const dataHash = hashFile(dataJsPath);
-const vortexHash = hashFile(path.join(ROOT, 'assets', 'js', 'vortex.js'));
 
 // 2. Render all 12 canonical pages + 404.html
 const pages = [
-  { out: 'index.html', priority: '1.0', changefreq: 'weekly', data: buildHomePage({ vortexHash }) },
+  { out: 'index.html', priority: '1.0', changefreq: 'weekly', data: buildHomePage() },
   { out: 'services/index.html', priority: '0.9', changefreq: 'weekly', data: buildServicesPage() },
   ...SERVICES.map((svc) => ({
     out: `services/${svc.slug}/index.html`,
