@@ -22,7 +22,7 @@
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/jakarta-800.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/jakarta-700.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="../../assets/fonts/inter-400.woff2" crossorigin />
-  <link rel="stylesheet" href="../../assets/css/main.css?v=a7efe3af" />
+  <link rel="stylesheet" href="../../assets/css/main.css?v=1909dc94" />
   <script>(function(){try{var p=new URLSearchParams(location.search).get('country');var c=(p||localStorage.getItem('egtech_country')||'usa').toLowerCase();if(c==='uk'||c==='au'||c==='pk'){document.documentElement.dataset.pendingCurrency=c;}}catch(e){}})()</script>
   <noscript><style>html[data-pending-currency] [data-price-key]{visibility:visible!important}</style></noscript>
   <meta property="og:type" content="website" />
@@ -48,7 +48,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can the AI actually make and answer real phone calls?","acceptedAnswer":{"@type":"Answer","text":"Yes. We connect Twilio/SIP telephony with low-latency AI voice pipelines (Vapi, Retell, ElevenLabs, and OpenAI Realtime) so the assistant handles inbound reception and outbound follow-up or COD verification calls automatically."}},{"@type":"Question","name":"How do you prevent the AI from quoting wrong prices or hallucinating?","acceptedAnswer":{"@type":"Answer","text":"Both voice and WhatsApp agents use Retrieval-Augmented Generation (RAG) constrained strictly to your verified pricing sheets, FAQs, and live API endpoints, with confidence thresholds that transfer uncertain calls to your staff."}},{"@type":"Question","name":"Can it call Shopify customers to confirm Cash-on-Delivery (COD) orders?","acceptedAnswer":{"@type":"Answer","text":"Yes. When an unverified COD order arrives on Shopify, our workflow triggers an automated AI confirmation call and WhatsApp verification message, flagging confirmed vs. high-risk orders before dispatch."}},{"@type":"Question","name":"Does it work in English as well as bilingual Urdu / Roman Urdu?","acceptedAnswer":{"@type":"Answer","text":"Yes. We tune voice pronunciation and WhatsApp prompts for clean English (US/UK/AU) as well as bilingual Pakistani customer support and local appointment flows."}},{"@type":"Question","name":"Do you also provide ongoing call tuning and API monitoring?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our $149/mo US (Rs 16,000/mo PK) AI Voice & Automation Ops retainer covers weekly transcript audits, knowledge base updates, webhook monitoring, and conversion tracking."}}]}</script>
   
 </head>
-<body>
+<body class="page-sub page-services" data-page="services">
   <canvas id="cosmosBg" class="cosmos-bg-canvas" aria-hidden="true"></canvas>
   <header class="site-masthead" data-masthead>
     <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
@@ -307,7 +307,10 @@
         <article class="case-study-row " data-category="ai">
     <div class="case-preview-pane" data-screen-switcher>
       <div class="window-chrome">
-        <span class="window-url">demo.egtechpk.com/voxdesk-ai</span>
+        <div class="window-url-wrap">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-url">demo.egtechpk.com/voxdesk-ai</span>
+        </div>
         <div class="screen-tabs" role="tablist" aria-label="Sample preview screens">
           
             <button type="button" role="tab" class="screen-tab is-active" aria-selected="true" data-screen-tab="0">
@@ -650,7 +653,7 @@
   </div>
 
   <script src="../../assets/js/data.js?v=19d21bba" defer></script>
-  <script src="../../assets/js/app.js?v=35a30442" defer></script>
+  <script src="../../assets/js/app.js?v=c5cebc99" defer></script>
   
 </body>
 </html>

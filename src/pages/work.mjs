@@ -21,14 +21,44 @@ export function buildWorkPage() {
     <section class="page-hero">
       <div class="container">
         ${renderBreadcrumbs([{ label: 'Home', href: '/' }, { label: 'Sample Builds' }])}
-        <h1>Sample builds &amp; live AI calling / chat sandbox.</h1>
-        <p class="hero-lead">
-          Switch screens inside each sample build below or test our simulated AI Voice Calling and RAG Chat workflows in the interactive sandbox. Every showcase is honestly labeled as a <strong>Sample Build</strong>.
-        </p>
+        <div class="subhero-split">
+          <div class="subhero-copy">
+            <h1>Sample builds &amp; live AI calling / chat sandbox.</h1>
+            <p class="hero-lead">
+              Switch screens inside each sample build below or test our simulated AI Voice Calling and RAG Chat workflows in the interactive sandbox. Every showcase is honestly labeled as a <strong>Sample Build</strong>.
+            </p>
+            <div class="jump-pills">
+              <a href="#sample-catalogue" class="jump-pill jump-pill-accent">4 Interactive Previews</a>
+              <a href="#ai-sandbox" class="jump-pill">Live Voice &amp; Chat Sandbox</a>
+            </div>
+          </div>
+
+          <aside class="subhero-visual-card subhero-telemetry-card" aria-hidden="true">
+            <div class="svc-orb-glow"></div>
+            <div class="svc-top">
+              <span class="svc-live-badge"><i class="live-dot is-emerald"></i>Interactive Sandbox Ready</span>
+              <span class="svc-tag">~620ms Voice Latency</span>
+            </div>
+            <div class="telemetry-wave-box">
+              <div class="telemetry-bars">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="telemetry-caption">
+                <strong>AI Voice + Grounded RAG Pipeline</strong>
+                <span>Twilio SIP &rarr; Realtime Speech &rarr; CRM &amp; WhatsApp Sync</span>
+              </div>
+            </div>
+            <div class="telemetry-nodes">
+              <div class="t-node"><span>Web &amp; RFQ</span><strong>99/100 Speed</strong></div>
+              <div class="t-node"><span>Multi-Branch ERP</span><strong>Role-Gated</strong></div>
+              <div class="t-node"><span>Shopify + COD</span><strong>Auto-Verified</strong></div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section class="section section-surface">
+    <section id="sample-catalogue" class="section section-surface">
       <div class="container">
         <div class="section-header-split">
           <div>

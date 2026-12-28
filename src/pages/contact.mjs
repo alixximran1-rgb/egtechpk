@@ -38,10 +38,45 @@ export function buildContactPage() {
     <section class="page-hero">
       <div class="container">
         ${renderBreadcrumbs([{ label: 'Home', href: '/' }, { label: 'Contact' }])}
-        <h1>Tell us what you are building &mdash; get a written scope within hours.</h1>
-        <p class="hero-lead">
-          Submit your brief directly via <a href="mailto:${SITE.email}" class="inline-link">Mail</a> or send an instant <a href="${waLink('Hi EG Tech!')}" target="_blank" rel="noopener" class="inline-link">WhatsApp</a> message. Zero agency salespeople &mdash; direct co-founder engineering review.
-        </p>
+        <div class="subhero-split">
+          <div class="subhero-copy">
+            <h1>Tell us what you are building &mdash; get a written scope within hours.</h1>
+            <p class="hero-lead">
+              Submit your brief directly via <a href="mailto:${SITE.email}" class="inline-link">Mail</a> or send an instant <a href="${waLink('Hi EG Tech!')}" target="_blank" rel="noopener" class="inline-link">WhatsApp</a> message. Zero agency salespeople &mdash; direct co-founder engineering review.
+            </p>
+          </div>
+
+          <aside class="subhero-visual-card" aria-hidden="true">
+            <div class="svc-orb-glow"></div>
+            <div class="svc-top">
+              <span class="svc-live-badge"><i class="live-dot is-emerald"></i>Co-Founders Online</span>
+              <span class="svc-tag">&lt; 4h Avg Reply</span>
+            </div>
+            <div class="milestone-flow-rail">
+              <div class="mfr-step">
+                <span class="mfr-badge">01</span>
+                <div>
+                  <strong>Send Goals or Workflow</strong>
+                  <span>Form, email, or quick WhatsApp voice/text note</span>
+                </div>
+              </div>
+              <div class="mfr-step">
+                <span class="mfr-badge">02</span>
+                <div>
+                  <strong>Direct Architect Review</strong>
+                  <span>Reviewed personally by Hammad Rashid &amp; Ali Naqvi</span>
+                </div>
+              </div>
+              <div class="mfr-step">
+                <span class="mfr-badge">03</span>
+                <div>
+                  <strong>Fixed Proposal Same Day</strong>
+                  <span>Exact deliverables, milestones &amp; local currency quote</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 

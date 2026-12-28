@@ -226,11 +226,51 @@
   window.addEventListener('load', syncScrollChrome);
   syncScrollChrome();
 
-  /* ---------- Lively Cosmic Starfield & Nebula Canvas Backdrop ---------- */
+  /* ---------- Interactive Constellation, Orbital & Scroll-Reactive Backdrop (Subpages) ---------- */
+  const isHomePage = document.body.classList.contains('page-home');
+  const pageMode = document.body.getAttribute('data-page') || 'sub';
   const cosmosCanvas = document.getElementById('cosmosBg');
-  if (cosmosCanvas && cosmosCanvas.getContext) {
+  if (cosmosCanvas && cosmosCanvas.getContext && !isHomePage) {
     const ctx = cosmosCanvas.getContext('2d');
-    const isHomePage = document.body.classList.contains('page-home');
+    const PAGE_THEMES = {
+      services: {
+        nebA: 'rgba(58, 120, 255, 0.22)',
+        nebB: 'rgba(159, 224, 255, 0.12)',
+        lineRgb: '159, 224, 255',
+        dualRings: true,
+        radarPing: false,
+      },
+      work: {
+        nebA: 'rgba(56, 189, 248, 0.22)',
+        nebB: 'rgba(74, 222, 128, 0.11)',
+        lineRgb: '125, 211, 252',
+        dualRings: false,
+        radarPing: true,
+      },
+      about: {
+        nebA: 'rgba(58, 120, 255, 0.20)',
+        nebB: 'rgba(147, 197, 253, 0.13)',
+        lineRgb: '174, 203, 255',
+        dualRings: true,
+        radarPing: false,
+      },
+      payments: {
+        nebA: 'rgba(58, 120, 255, 0.19)',
+        nebB: 'rgba(52, 211, 153, 0.11)',
+        lineRgb: '147, 197, 253',
+        dualRings: true,
+        radarPing: false,
+      },
+      contact: {
+        nebA: 'rgba(58, 120, 255, 0.20)',
+        nebB: 'rgba(74, 222, 128, 0.12)',
+        lineRgb: '159, 224, 255',
+        dualRings: true,
+        radarPing: true,
+      },
+    };
+    const theme = PAGE_THEMES[pageMode] || PAGE_THEMES.services;
+
     let cw = 0;
     let ch = 0;
     let cdpr = 1;
@@ -238,34 +278,43 @@
     let targetPy = 0;
     let curPx = 0;
     let curPy = 0;
+    let pointerScreenX = -9999;
+    let pointerScreenY = -9999;
+    let lastSubScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    let scrollWarpVel = 0;
     let cosmosRaf = 0;
 
     const STAR_COLORS = ['#EAF3FF', '#CFE2FF', '#9FE0FF', '#AECBFF'];
-    const stars = Array.from({ length: 135 }, (_, i) => ({
+    const starCount = window.innerWidth <= 820 ? 92 : 145;
+    const stars = Array.from({ length: starCount }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
-      r: 0.55 + Math.random() * 1.45,
+      r: 0.65 + Math.random() * 1.55,
       depth: 0.2 + Math.random() * 0.8,
       phase: Math.random() * Math.PI * 2,
-      speed: 0.7 + Math.random() * 1.6,
-      vx: (Math.random() - 0.5) * 0.004,
-      vy: -(0.002 + Math.random() * 0.006),
+      speed: 0.8 + Math.random() * 1.7,
+      vx: (Math.random() - 0.5) * 0.008,
+      vy: -(0.004 + Math.random() * 0.010),
       color: STAR_COLORS[i % STAR_COLORS.length],
+      px: 0,
+      py: 0,
     }));
 
-    const motes = Array.from({ length: 26 }, () => ({
+    const fgNodes = stars.filter((s) => s.depth > 0.54);
+
+    const motes = Array.from({ length: 28 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      r: 1.8 + Math.random() * 3.4,
+      r: 2.0 + Math.random() * 3.6,
       phase: Math.random() * Math.PI * 2,
-      speed: 0.35 + Math.random() * 0.55,
-      vx: (Math.random() - 0.5) * 0.012,
-      vy: -(0.005 + Math.random() * 0.012),
-      alpha: 0.07 + Math.random() * 0.14,
+      speed: 0.4 + Math.random() * 0.6,
+      vx: (Math.random() - 0.5) * 0.014,
+      vy: -(0.006 + Math.random() * 0.014),
+      alpha: 0.08 + Math.random() * 0.15,
     }));
 
     function resizeCosmos() {
-      cdpr = Math.min(window.devicePixelRatio || 1, 2);
+      cdpr = Math.min(window.devicePixelRatio || 1, 1.75);
       cw = window.innerWidth;
       ch = window.innerHeight;
       cosmosCanvas.width = Math.max(1, Math.floor(cw * cdpr));
@@ -275,78 +324,157 @@
 
     if (finePointer && !prefersReducedMotion) {
       window.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        pointerScreenX = e.clientX;
+        pointerScreenY = e.clientY;
         targetPx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
         targetPy = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
       }, { passive: true });
     }
 
+    function drawOrbitalRing(cx, cy, rx, ry, tiltRad, rotPhase, alpha) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(tiltRad);
+      ctx.strokeStyle = `rgba(${theme.lineRgb}, ${alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.1;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Orbiting telemetry satellite beacon along the ring
+      const sx = Math.cos(rotPhase) * rx;
+      const sy = Math.sin(rotPhase) * ry;
+      const sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 12);
+      sg.addColorStop(0, `rgba(234, 243, 255, ${(alpha * 5.2).toFixed(3)})`);
+      sg.addColorStop(0.4, `rgba(${theme.lineRgb}, ${(alpha * 2.4).toFixed(3)})`);
+      sg.addColorStop(1, `rgba(${theme.lineRgb}, 0)`);
+      ctx.fillStyle = sg;
+      ctx.beginPath();
+      ctx.arc(sx, sy, 12, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
     function drawCosmosFrame(nowMs, dtSec) {
       const t = nowMs * 0.001;
       const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-      const activeRatio = isHomePage ? Math.min(1, Math.max(0, (scrollY - ch * 0.4) / (ch * 0.4))) : 1;
-      cosmosCanvas.style.opacity = isHomePage ? activeRatio.toFixed(3) : '1';
-      if (activeRatio <= 0.01) return;
+      const dScroll = scrollY - lastSubScrollY;
+      lastSubScrollY = scrollY;
+      if (dScroll !== 0) {
+        scrollWarpVel = Math.max(-28, Math.min(28, scrollWarpVel + dScroll * 0.08));
+      }
+      scrollWarpVel *= Math.exp(-4.5 * Math.max(0.001, dtSec));
 
-      curPx += (targetPx - curPx) * 0.04;
-      curPy += (targetPy - curPy) * 0.04;
+      cosmosCanvas.style.opacity = '1';
+
+      curPx += (targetPx - curPx) * 0.05;
+      curPy += (targetPy - curPy) * 0.05;
 
       ctx.clearRect(0, 0, cw, ch);
 
-      // Drifting cosmic nebula clouds aligned to Vortex palette
-      const scrollShift = (scrollY * 0.08) % (ch * 0.6);
-      const neb1X = cw * (0.82 + Math.sin(t * 0.08) * 0.07) - curPx * 28;
-      const neb1Y = ch * (0.16 + Math.cos(t * 0.07) * 0.06) - curPy * 22 - scrollShift * 0.15;
-      const g1 = ctx.createRadialGradient(neb1X, neb1Y, 0, neb1X, neb1Y, Math.max(cw, ch) * 0.56);
-      g1.addColorStop(0, 'rgba(58, 120, 255, 0.16)');
-      g1.addColorStop(0.45, 'rgba(22, 33, 63, 0.24)');
+      // Page-themed drifting cosmic nebula clouds
+      const scrollShift = (scrollY * 0.12) % (ch * 0.7);
+      const neb1X = cw * (0.80 + Math.sin(t * 0.11) * 0.08) - curPx * 32;
+      const neb1Y = ch * (0.18 + Math.cos(t * 0.09) * 0.07) - curPy * 24 - scrollShift * 0.18;
+      const g1 = ctx.createRadialGradient(neb1X, neb1Y, 0, neb1X, neb1Y, Math.max(cw, ch) * 0.58);
+      g1.addColorStop(0, theme.nebA);
+      g1.addColorStop(0.45, 'rgba(20, 33, 66, 0.28)');
       g1.addColorStop(1, 'rgba(4, 6, 15, 0)');
       ctx.fillStyle = g1;
       ctx.fillRect(0, 0, cw, ch);
 
-      const neb2X = cw * (0.16 + Math.cos(t * 0.06) * 0.06) + curPx * 20;
-      const neb2Y = ch * (0.82 + Math.sin(t * 0.09) * 0.05) + curPy * 18;
-      const g2 = ctx.createRadialGradient(neb2X, neb2Y, 0, neb2X, neb2Y, Math.max(cw, ch) * 0.5);
-      g2.addColorStop(0, 'rgba(159, 224, 255, 0.08)');
-      g2.addColorStop(0.42, 'rgba(22, 33, 63, 0.28)');
+      const neb2X = cw * (0.16 + Math.cos(t * 0.08) * 0.07) + curPx * 24;
+      const neb2Y = ch * (0.80 + Math.sin(t * 0.10) * 0.06) + curPy * 20;
+      const g2 = ctx.createRadialGradient(neb2X, neb2Y, 0, neb2X, neb2Y, Math.max(cw, ch) * 0.52);
+      g2.addColorStop(0, theme.nebB);
+      g2.addColorStop(0.44, 'rgba(18, 30, 58, 0.28)');
       g2.addColorStop(1, 'rgba(4, 6, 15, 0)');
       ctx.fillStyle = g2;
       ctx.fillRect(0, 0, cw, ch);
 
-      // Subtle slow orbital light ring behind upper-right header region
-      const ringX = cw * 0.78 - curPx * 14;
-      const ringY = ch * 0.28 - curPy * 14;
-      ctx.save();
-      ctx.translate(ringX, ringY);
-      ctx.rotate(t * 0.035);
-      ctx.strokeStyle = 'rgba(174, 203, 255, 0.05)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, Math.min(cw, ch) * 0.34, Math.min(cw, ch) * 0.18, 0.42, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
+      // Orbital light rings with travelling telemetry beacons
+      const ringX = cw * 0.76 - curPx * 18;
+      const ringY = ch * 0.30 - curPy * 16 - (scrollY * 0.06 % (ch * 0.35));
+      const baseSpan = Math.min(cw, ch);
+      drawOrbitalRing(ringX, ringY, baseSpan * 0.36, baseSpan * 0.15, 0.38 + t * 0.025, t * 0.65, 0.10);
+      if (theme.dualRings) {
+        drawOrbitalRing(ringX, ringY, baseSpan * 0.27, baseSpan * 0.12, -0.52 - t * 0.02, -t * 0.82 + 1.8, 0.08);
+      }
 
-      // Twinkling background starfield
+      // Optional expanding signal radar pulse for Work & Contact pages
+      if (theme.radarPing && !prefersReducedMotion) {
+        const pingCycle = (t * 0.38) % 1;
+        const pingR = baseSpan * (0.08 + pingCycle * 0.34);
+        ctx.strokeStyle = `rgba(${theme.lineRgb}, ${((1 - pingCycle) * 0.16).toFixed(3)})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(ringX, ringY, pingR, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Twinkling starfield + scroll-velocity warp streaks
+      const streakLen = Math.abs(scrollWarpVel) > 0.6 ? scrollWarpVel * 0.85 : 0;
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         if (!prefersReducedMotion && dtSec > 0) {
           s.x = (s.x + s.vx * dtSec + 1) % 1;
           s.y = (s.y + s.vy * dtSec + 1) % 1;
         }
-        const px = ((s.x * cw - curPx * 22 * s.depth - scrollY * 0.04 * s.depth) % cw + cw) % cw;
-        const py = ((s.y * ch - curPy * 18 * s.depth - scrollY * 0.07 * s.depth) % ch + ch) % ch;
-        const tw = 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+        const px = ((s.x * cw - curPx * 28 * s.depth - scrollY * 0.04 * s.depth) % cw + cw) % cw;
+        const py = ((s.y * ch - curPy * 22 * s.depth - scrollY * 0.11 * s.depth) % ch + ch) % ch;
+        s.px = px;
+        s.py = py;
+        const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
 
-        ctx.globalAlpha = tw * 0.78;
+        if (streakLen !== 0 && s.depth > 0.45) {
+          ctx.strokeStyle = s.color;
+          ctx.globalAlpha = tw * 0.42;
+          ctx.lineWidth = Math.max(0.8, s.r * 0.75);
+          ctx.beginPath();
+          ctx.moveTo(px, py);
+          ctx.lineTo(px, py + streakLen * s.depth);
+          ctx.stroke();
+        }
+
+        ctx.globalAlpha = tw * 0.84;
         ctx.fillStyle = s.color;
         ctx.beginPath();
         ctx.arc(px, py, s.r, 0, Math.PI * 2);
         ctx.fill();
 
-        if (s.r > 1.45 && tw > 0.7) {
-          ctx.globalAlpha = (tw - 0.7) * 0.45;
+        if (s.r > 1.45 && tw > 0.68) {
+          ctx.globalAlpha = (tw - 0.68) * 0.48;
           ctx.beginPath();
-          ctx.arc(px, py, s.r * 2.8, 0, Math.PI * 2);
+          ctx.arc(px, py, s.r * 2.9, 0, Math.PI * 2);
           ctx.fill();
+        }
+      }
+
+      // Interactive Constellation Network Filaments between Foreground Nodes
+      const linkDist = cw <= 820 ? 105 : 138;
+      const linkDistSq = linkDist * linkDist;
+      ctx.lineWidth = 0.85;
+      for (let i = 0; i < fgNodes.length; i++) {
+        const a = fgNodes[i];
+        const pdx = a.px - pointerScreenX;
+        const pdy = a.py - pointerScreenY;
+        const nearPointer = pdx * pdx + pdy * pdy < 48000;
+        for (let j = i + 1; j < fgNodes.length; j++) {
+          const b = fgNodes[j];
+          const dx = a.px - b.px;
+          const dy = a.py - b.py;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < linkDistSq) {
+            const k = 1 - Math.sqrt(dSq) / linkDist;
+            const boost = nearPointer ? 0.22 : 0.11;
+            ctx.strokeStyle = `rgba(${theme.lineRgb}, ${(k * boost).toFixed(3)})`;
+            ctx.globalAlpha = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.px, a.py);
+            ctx.lineTo(b.px, b.py);
+            ctx.stroke();
+          }
         }
       }
 
@@ -354,19 +482,19 @@
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i];
         if (!prefersReducedMotion && dtSec > 0) {
-          m.x = (m.x + (m.vx + Math.sin(t * 0.4 + m.phase) * 0.005) * dtSec + 1) % 1;
+          m.x = (m.x + (m.vx + Math.sin(t * 0.45 + m.phase) * 0.006) * dtSec + 1) % 1;
           m.y = (m.y + m.vy * dtSec + 1) % 1;
         }
-        const mx = ((m.x * cw - curPx * 38) % cw + cw) % cw;
-        const my = ((m.y * ch - curPy * 32 - scrollY * 0.1) % ch + ch) % ch;
+        const mx = ((m.x * cw - curPx * 42) % cw + cw) % cw;
+        const my = ((m.y * ch - curPy * 34 - scrollY * 0.14) % ch + ch) % ch;
         const pulse = 0.5 + 0.5 * Math.sin(t * m.speed + m.phase);
-        const mg = ctx.createRadialGradient(mx, my, 0, mx, my, m.r * 3.2);
+        const mg = ctx.createRadialGradient(mx, my, 0, mx, my, m.r * 3.4);
         mg.addColorStop(0, `rgba(188, 214, 255, ${(m.alpha * pulse).toFixed(3)})`);
         mg.addColorStop(1, 'rgba(188, 214, 255, 0)');
         ctx.globalAlpha = 1;
         ctx.fillStyle = mg;
         ctx.beginPath();
-        ctx.arc(mx, my, m.r * 3.2, 0, Math.PI * 2);
+        ctx.arc(mx, my, m.r * 3.4, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -421,10 +549,10 @@
     });
   });
 
-  /* ---------- Refined Pointer Specular Sheen on Glass Surfaces ---------- */
+  /* ---------- Refined Pointer Specular Sheen & Site-Wide 3D Card Perspective Tilt ---------- */
   if (finePointer && !prefersReducedMotion) {
     const sheenTargets = document.querySelectorAll(
-      '.hero-demo-card, .offer-card, .founder-spotlight-card, .sandbox-console, .configurator-ledger, .case-preview-pane, .service-deep-card, .retainer-card, .bundle-card, .rail-card, .milestone-card, .policy-card, .principle-cell'
+      '.subhero-visual-card, .hero-demo-card, .offer-card, .case-study-row, .navy-quote-card, .cta-card-band, .founder-spotlight-card, .sandbox-console, .configurator-ledger, .case-preview-pane, .service-deep-card, .stack-matrix-card, .retainer-card, .bundle-card, .service-spec-aside, .detail-list-card, .detail-side-box, .other-service-card, .rail-card, .milestone-card, .payment-explorer, .milestone-explorer, .policy-card, .principle-cell, .readiness-ledger, .contact-info-box, .wa-preview-box, .contact-next-box'
     );
     sheenTargets.forEach((card) => {
       let rafId = 0;
@@ -432,6 +560,7 @@
       let gy = 20;
 
       card.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
         const rect = card.getBoundingClientRect();
         gx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
         gy = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
@@ -444,6 +573,100 @@
         }
       });
     });
+
+    const tiltCards = document.querySelectorAll(
+      '.subhero-visual-card, .hero-demo-card, .offer-card, .case-study-row, .navy-quote-card, .cta-card-band, .founder-spotlight-card, .service-deep-card, .stack-matrix-card, .retainer-card, .bundle-card, .service-spec-aside, .detail-list-card, .detail-side-box, .other-service-card, .sandbox-console, .principle-cell, .readiness-ledger, .policy-card, .contact-info-box, .wa-preview-box, .contact-next-box'
+    );
+    tiltCards.forEach((card) => {
+      let targetRx = 0;
+      let targetRy = 0;
+      let curRx = 0;
+      let curRy = 0;
+      let tiltRaf = 0;
+
+      function stepTilt() {
+        tiltRaf = 0;
+        curRx += (targetRx - curRx) * 0.16;
+        curRy += (targetRy - curRy) * 0.16;
+        card.style.setProperty('--tilt-rx', curRx.toFixed(3) + 'deg');
+        card.style.setProperty('--tilt-ry', curRy.toFixed(3) + 'deg');
+        if (Math.abs(targetRx - curRx) > 0.02 || Math.abs(targetRy - curRy) > 0.02) {
+          tiltRaf = requestAnimationFrame(stepTilt);
+        } else if (targetRx === 0 && targetRy === 0) {
+          card.style.setProperty('--tilt-rx', '0deg');
+          card.style.setProperty('--tilt-ry', '0deg');
+        }
+      }
+
+      card.addEventListener('pointermove', (e) => {
+        if (e.pointerType === 'touch') return;
+        const rect = card.getBoundingClientRect();
+        const maxDeg = rect.width > 640 ? 1.8 : 4.0;
+        const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+        const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+        targetRx = -ny * 2 * maxDeg;
+        targetRy = nx * 2 * maxDeg;
+        if (!tiltRaf) tiltRaf = requestAnimationFrame(stepTilt);
+      });
+
+      card.addEventListener('pointerleave', () => {
+        targetRx = 0;
+        targetRy = 0;
+        if (!tiltRaf) tiltRaf = requestAnimationFrame(stepTilt);
+      });
+    });
+  }
+
+  /* ---------- Fallback Bidirectional 3D Scroll Depth (when CSS view() timeline is unavailable) ---------- */
+  const supportsCssViewTimeline =
+    typeof CSS !== 'undefined' &&
+    typeof CSS.supports === 'function' &&
+    CSS.supports('animation-timeline: view()') &&
+    CSS.supports('animation-range: 0% 100%');
+
+  if (!prefersReducedMotion && !supportsCssViewTimeline) {
+    const depthCards = Array.from(
+      document.querySelectorAll(
+        '.hero-demo-card, .offer-card, .case-study-row, .navy-quote-card, .cta-card-band, .faq-ledger, .service-deep-card, .retainer-card, .bundle-card, .stack-matrix-card, .founder-spotlight-card, .principle-cell, .policy-card, .other-service-card'
+      )
+    );
+    if (depthCards.length) {
+      let depthRaf = 0;
+      const updateScrollDepth = () => {
+        depthRaf = 0;
+        const vh = Math.max(1, window.innerHeight);
+        for (let i = 0; i < depthCards.length; i++) {
+          const el = depthCards[i];
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom < -120 || rect.top > vh + 120) continue;
+          const total = vh + rect.height;
+          const p = Math.max(0, Math.min(1, (vh - rect.top) / Math.max(1, total)));
+          let rx = 0;
+          let ty = 0;
+          let sc = 1;
+          if (p < 0.38) {
+            const k = 1 - p / 0.38;
+            rx = 6.5 * k;
+            ty = 24 * k;
+            sc = 1 - 0.028 * k;
+          } else if (p > 0.62) {
+            const k = (p - 0.62) / 0.38;
+            rx = -5.0 * k;
+            ty = -18 * k;
+            sc = 1 - 0.018 * k;
+          }
+          el.style.setProperty('--view-rx', rx.toFixed(2) + 'deg');
+          el.style.setProperty('--view-y', ty.toFixed(2) + 'px');
+          el.style.setProperty('--view-scale', sc.toFixed(4));
+        }
+      };
+      const scheduleDepth = () => {
+        if (!depthRaf) depthRaf = requestAnimationFrame(updateScrollDepth);
+      };
+      window.addEventListener('scroll', scheduleDepth, { passive: true });
+      window.addEventListener('resize', scheduleDepth, { passive: true });
+      scheduleDepth();
+    }
   }
 
   /* ---------- Safe Scroll Reveals & Number Count-Up ---------- */

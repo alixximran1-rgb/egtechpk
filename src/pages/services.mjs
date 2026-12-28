@@ -40,16 +40,61 @@ export function buildServicesPage() {
     <section class="page-hero">
       <div class="container">
         ${renderBreadcrumbs([{ label: 'Home', href: '/' }, { label: 'Services & Pricing' }])}
-        <h1>Five focused services at transparent, market-grounded rates.</h1>
-        <p class="hero-lead">
-          We run lean without unnecessary agency overhead and pass those savings straight to you &mdash; with fixed written quotes, weekly staging previews, and 100% source code ownership.
-        </p>
+        <div class="subhero-split">
+          <div class="subhero-copy">
+            <h1>Five focused services at transparent, market-grounded rates.</h1>
+            <p class="hero-lead">
+              We run lean without unnecessary agency overhead and pass those savings straight to you &mdash; with fixed written quotes, weekly staging previews, and 100% source code ownership.
+            </p>
 
-        <div class="jump-pills">
-          ${SERVICES.map((s) => `<a href="#${s.anchor}" class="jump-pill">${esc(s.shortName)}</a>`).join('')}
-          <a href="#pricing-compare" class="jump-pill jump-pill-accent">Rate Comparison</a>
-          <a href="#estimator" class="jump-pill">Cost Calculator</a>
-          <a href="#retainers" class="jump-pill">Monthly Retainers</a>
+            <div class="jump-pills">
+              ${SERVICES.map((s) => `<a href="#${s.anchor}" class="jump-pill">${esc(s.shortName)}</a>`).join('')}
+              <a href="#pricing-compare" class="jump-pill jump-pill-accent">Rate Comparison</a>
+              <a href="#estimator" class="jump-pill">Cost Calculator</a>
+              <a href="#retainers" class="jump-pill">Monthly Retainers</a>
+            </div>
+          </div>
+
+          <aside class="subhero-visual-card" aria-hidden="true">
+            <div class="svc-orb-glow"></div>
+            <div class="svc-top">
+              <span class="svc-live-badge"><i class="live-dot"></i>Fixed-Scope Studio</span>
+              <span class="svc-tag">43–47% Below Agency</span>
+            </div>
+            <div class="svc-stack-layers">
+              <div class="svc-layer svc-layer-1">
+                <span class="svc-layer-idx">01</span>
+                <div class="svc-layer-body">
+                  <strong>Web &amp; Storefronts</strong>
+                  <span>Sub-second mobile speed &amp; SEO</span>
+                </div>
+                <em class="svc-layer-val" data-price-key="web_start">${esc(usa.web_start)}</em>
+              </div>
+              <div class="svc-layer svc-layer-2">
+                <span class="svc-layer-idx">02</span>
+                <div class="svc-layer-body">
+                  <strong>24/7 AI Voice &amp; WhatsApp</strong>
+                  <span>Live booking, callbacks &amp; COD</span>
+                </div>
+                <em class="svc-layer-val" data-price-key="ai_start">${esc(usa.ai_start)}</em>
+              </div>
+              <div class="svc-layer svc-layer-3">
+                <span class="svc-layer-idx">03</span>
+                <div class="svc-layer-body">
+                  <strong>Custom ERP &amp; Portals</strong>
+                  <span>React, Postgres &amp; 100% IP handover</span>
+                </div>
+                <em class="svc-layer-val" data-price-key="software_start">${esc(usa.software_start)}</em>
+              </div>
+            </div>
+            <div class="svc-meter-bar">
+              <div class="svc-meter-labels">
+                <span>Client Code &amp; Repo Ownership</span>
+                <strong>100% Yours</strong>
+              </div>
+              <div class="svc-meter-track"><i class="svc-meter-fill"></i></div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

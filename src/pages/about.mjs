@@ -111,6 +111,11 @@ export function buildAboutPage() {
       <div class="container">
         ${renderBreadcrumbs([{ label: 'Home', href: '/' }, { label: 'About' }])}
 
+        <div class="about-studio-pill">
+          <i class="live-dot is-emerald" aria-hidden="true"></i>
+          <span>Lahore Engineering Studio &middot; Collaborating Daily Across UK, USA, UAE, AU &amp; PK</span>
+        </div>
+
         <h1>Muhammad Hammad Rashid &amp; Ali Imran Naqvi</h1>
         <p class="hero-lead">
           Direct engineering leadership from Lahore &mdash; shipping websites, custom software, AI voice calling, and workflow automation for businesses in Pakistan, the UK, the US, UAE, and Australia with 100% client ownership.

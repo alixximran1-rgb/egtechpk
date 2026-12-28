@@ -22,7 +22,7 @@
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jakarta-800.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jakarta-700.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-400.woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/main.css?v=a7efe3af" />
+  <link rel="stylesheet" href="../assets/css/main.css?v=1909dc94" />
   <script>(function(){try{var p=new URLSearchParams(location.search).get('country');var c=(p||localStorage.getItem('egtech_country')||'usa').toLowerCase();if(c==='uk'||c==='au'||c==='pk'){document.documentElement.dataset.pendingCurrency=c;}}catch(e){}})()</script>
   <noscript><style>html[data-pending-currency] [data-price-key]{visibility:visible!important}</style></noscript>
   <meta property="og:type" content="website" />
@@ -46,7 +46,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://egtechpk.com/"},{"@type":"ListItem","position":2,"name":"Sample Builds","item":"https://egtechpk.com/work/"}]}</script>
   
 </head>
-<body>
+<body class="page-sub page-work" data-page="work">
   <canvas id="cosmosBg" class="cosmos-bg-canvas" aria-hidden="true"></canvas>
   <header class="site-masthead" data-masthead>
     <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
@@ -190,14 +190,44 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Sample Builds</span>
   </nav>
-        <h1>Sample builds &amp; live AI calling / chat sandbox.</h1>
-        <p class="hero-lead">
-          Switch screens inside each sample build below or test our simulated AI Voice Calling and RAG Chat workflows in the interactive sandbox. Every showcase is honestly labeled as a <strong>Sample Build</strong>.
-        </p>
+        <div class="subhero-split">
+          <div class="subhero-copy">
+            <h1>Sample builds &amp; live AI calling / chat sandbox.</h1>
+            <p class="hero-lead">
+              Switch screens inside each sample build below or test our simulated AI Voice Calling and RAG Chat workflows in the interactive sandbox. Every showcase is honestly labeled as a <strong>Sample Build</strong>.
+            </p>
+            <div class="jump-pills">
+              <a href="#sample-catalogue" class="jump-pill jump-pill-accent">4 Interactive Previews</a>
+              <a href="#ai-sandbox" class="jump-pill">Live Voice &amp; Chat Sandbox</a>
+            </div>
+          </div>
+
+          <aside class="subhero-visual-card subhero-telemetry-card" aria-hidden="true">
+            <div class="svc-orb-glow"></div>
+            <div class="svc-top">
+              <span class="svc-live-badge"><i class="live-dot is-emerald"></i>Interactive Sandbox Ready</span>
+              <span class="svc-tag">~620ms Voice Latency</span>
+            </div>
+            <div class="telemetry-wave-box">
+              <div class="telemetry-bars">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="telemetry-caption">
+                <strong>AI Voice + Grounded RAG Pipeline</strong>
+                <span>Twilio SIP &rarr; Realtime Speech &rarr; CRM &amp; WhatsApp Sync</span>
+              </div>
+            </div>
+            <div class="telemetry-nodes">
+              <div class="t-node"><span>Web &amp; RFQ</span><strong>99/100 Speed</strong></div>
+              <div class="t-node"><span>Multi-Branch ERP</span><strong>Role-Gated</strong></div>
+              <div class="t-node"><span>Shopify + COD</span><strong>Auto-Verified</strong></div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section class="section section-surface">
+    <section id="sample-catalogue" class="section section-surface">
       <div class="container">
         <div class="section-header-split">
           <div>
@@ -218,7 +248,10 @@
           <article class="case-study-row " data-category="software">
     <div class="case-preview-pane" data-screen-switcher>
       <div class="window-chrome">
-        <span class="window-url">demo.egtechpk.com/medcore-ops</span>
+        <div class="window-url-wrap">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-url">demo.egtechpk.com/medcore-ops</span>
+        </div>
         <div class="screen-tabs" role="tablist" aria-label="Sample preview screens">
           
             <button type="button" role="tab" class="screen-tab is-active" aria-selected="true" data-screen-tab="0">
@@ -348,7 +381,10 @@
   </article><article class="case-study-row is-reversed" data-category="shopify">
     <div class="case-preview-pane" data-screen-switcher>
       <div class="window-chrome">
-        <span class="window-url">demo.egtechpk.com/aether-shopify</span>
+        <div class="window-url-wrap">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-url">demo.egtechpk.com/aether-shopify</span>
+        </div>
         <div class="screen-tabs" role="tablist" aria-label="Sample preview screens">
           
             <button type="button" role="tab" class="screen-tab is-active" aria-selected="true" data-screen-tab="0">
@@ -478,7 +514,10 @@
   </article><article class="case-study-row " data-category="web">
     <div class="case-preview-pane" data-screen-switcher>
       <div class="window-chrome">
-        <span class="window-url">demo.egtechpk.com/apex-b2b</span>
+        <div class="window-url-wrap">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-url">demo.egtechpk.com/apex-b2b</span>
+        </div>
         <div class="screen-tabs" role="tablist" aria-label="Sample preview screens">
           
             <button type="button" role="tab" class="screen-tab is-active" aria-selected="true" data-screen-tab="0">
@@ -608,7 +647,10 @@
   </article><article class="case-study-row is-reversed" data-category="ai">
     <div class="case-preview-pane" data-screen-switcher>
       <div class="window-chrome">
-        <span class="window-url">demo.egtechpk.com/voxdesk-ai</span>
+        <div class="window-url-wrap">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-url">demo.egtechpk.com/voxdesk-ai</span>
+        </div>
         <div class="screen-tabs" role="tablist" aria-label="Sample preview screens">
           
             <button type="button" role="tab" class="screen-tab is-active" aria-selected="true" data-screen-tab="0">
@@ -937,7 +979,7 @@
   </div>
 
   <script src="../assets/js/data.js?v=19d21bba" defer></script>
-  <script src="../assets/js/app.js?v=35a30442" defer></script>
+  <script src="../assets/js/app.js?v=c5cebc99" defer></script>
   
 </body>
 </html>

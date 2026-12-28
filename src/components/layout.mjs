@@ -228,7 +228,7 @@ export function renderLayout({
   ${schemaScripts}
   ${headExtra}
 </head>
-<body${isHome ? ' class="page-home"' : ''}>
+<body class="${isHome ? 'page-home' : `page-sub page-${esc(pageKey || 'sub')}`}" data-page="${esc(pageKey || (isHome ? 'home' : 'sub'))}">
   <canvas id="cosmosBg" class="cosmos-bg-canvas" aria-hidden="true"></canvas>
   <header class="site-masthead" data-masthead>
     <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
@@ -543,7 +543,10 @@ export function renderDemoShowcase(demo, { index = 0 } = {}) {
   return `<article class="case-study-row ${index % 2 === 1 ? 'is-reversed' : ''}" data-category="${demo.category}">
     <div class="case-preview-pane" data-screen-switcher>
       <div class="window-chrome">
-        <span class="window-url">${esc(demo.preview.url)}</span>
+        <div class="window-url-wrap">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-url">${esc(demo.preview.url)}</span>
+        </div>
         <div class="screen-tabs" role="tablist" aria-label="Sample preview screens">
           ${screens
             .map(
@@ -659,8 +662,12 @@ export function renderFaqList(faqs) {
 export function renderCtaBand({
   title = 'Need a website, custom ERP system, Shopify store, or AI workflow?',
   copy = `Email ${SITE.email} or message us on WhatsApp. You get a written scope, timeline, and fixed quote within hours.`,
+  id = '',
+  stage = '',
 } = {}) {
-  return `<section class="section">
+  const idAttr = id ? ` id="${esc(id)}"` : '';
+  const stageAttr = stage ? ` data-vortex-stage="${esc(stage)}"` : '';
+  return `<section${idAttr}${stageAttr} class="section">
     <div class="container">
       <div class="cta-card-band">
         <div class="cta-band-inner">

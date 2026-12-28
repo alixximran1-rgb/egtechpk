@@ -22,7 +22,7 @@
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jakarta-800.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jakarta-700.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-400.woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/main.css?v=a7efe3af" />
+  <link rel="stylesheet" href="../assets/css/main.css?v=1909dc94" />
   <script>(function(){try{var p=new URLSearchParams(location.search).get('country');var c=(p||localStorage.getItem('egtech_country')||'usa').toLowerCase();if(c==='uk'||c==='au'||c==='pk'){document.documentElement.dataset.pendingCurrency=c;}}catch(e){}})()</script>
   <noscript><style>html[data-pending-currency] [data-price-key]{visibility:visible!important}</style></noscript>
   <meta property="og:type" content="website" />
@@ -47,7 +47,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How can international clients in the USA, UK, or Australia pay EG Tech?","acceptedAnswer":{"@type":"Answer","text":"You can pay securely via Visa/Mastercard invoice checkout links (Payoneer), local bank transfer in USD (ACH), GBP (Faster Payments), or AUD (BSB), or send directly from Wise/Remitly to our Pakistani business bank IBAN."}},{"@type":"Question","name":"Do you accept PayPal?","acceptedAnswer":{"@type":"Answer","text":"PayPal does not support receiving commercial funds directly in Pakistan. Instead, we send a secure Payoneer card-payment invoice link so you can pay in seconds using any Visa or Mastercard without needing a Payoneer account."}},{"@type":"Question","name":"When are project payments due?","acceptedAnswer":{"@type":"Answer","text":"Websites, Brand UI, AI Agents, and Store builds under $800 (or Rs 80,000 in Pakistan) use a 50% upfront deposit and 50% on staging approval prior to live launch. Larger custom software and ERP/CRM builds ($800+ / $950+) follow a 40% / 30% / 30% milestone schedule."}},{"@type":"Question","name":"Do we get an official invoice and full code ownership?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every payment is backed by an itemized PDF invoice, and 100% of source code, Figma design files, and hosting credentials belong to you upon final milestone settlement."}}]}</script>
   
 </head>
-<body>
+<body class="page-sub page-payments" data-page="payments">
   <canvas id="cosmosBg" class="cosmos-bg-canvas" aria-hidden="true"></canvas>
   <header class="site-masthead" data-masthead>
     <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
@@ -191,11 +191,13 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Payment Policy</span>
   </nav>
-        <h1>Transparent payment rails, milestones &amp; buyer protection.</h1>
-        <p class="hero-lead">
-          Clear invoicing for clients in the <strong>USA, UK, Australia, Pakistan, and worldwide</strong> &mdash; pay in your local currency with stage-gated approvals and zero hidden surcharges.
-        </p>
-        <div class="currency-strip" role="group" aria-label="Select country currency">
+        <div class="subhero-split">
+          <div class="subhero-copy">
+            <h1>Transparent payment rails, milestones &amp; buyer protection.</h1>
+            <p class="hero-lead">
+              Clear invoicing for clients in the <strong>USA, UK, Australia, Pakistan, and worldwide</strong> &mdash; pay in your local currency with stage-gated approvals and zero hidden surcharges.
+            </p>
+            <div class="currency-strip" role="group" aria-label="Select country currency">
     <span class="currency-strip-label">View example milestones in:</span>
     <div class="currency-pills-group">
       
@@ -213,6 +215,39 @@
           </button>
     </div>
   </div>
+          </div>
+
+          <aside class="subhero-visual-card" aria-hidden="true">
+            <div class="svc-orb-glow"></div>
+            <div class="svc-top">
+              <span class="svc-live-badge"><i class="live-dot is-emerald"></i>Stage-Gated Protection</span>
+              <span class="svc-tag">USD &middot; GBP &middot; AUD &middot; PKR</span>
+            </div>
+            <div class="milestone-flow-rail">
+              <div class="mfr-step">
+                <span class="mfr-badge">01</span>
+                <div>
+                  <strong>Kickoff &amp; Architecture</strong>
+                  <span>Written scope, fixed invoice &amp; timeline locked</span>
+                </div>
+              </div>
+              <div class="mfr-step">
+                <span class="mfr-badge">02</span>
+                <div>
+                  <strong>Live Staging Sign-Off</strong>
+                  <span>Test real screens on phone &amp; desktop before launch</span>
+                </div>
+              </div>
+              <div class="mfr-step">
+                <span class="mfr-badge">03</span>
+                <div>
+                  <strong>100% Code &amp; IP Transfer</strong>
+                  <span>Full Git repo, cloud keys &amp; 14–30d warranty</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -689,7 +724,7 @@
   </div>
 
   <script src="../assets/js/data.js?v=19d21bba" defer></script>
-  <script src="../assets/js/app.js?v=35a30442" defer></script>
+  <script src="../assets/js/app.js?v=c5cebc99" defer></script>
   
 </body>
 </html>

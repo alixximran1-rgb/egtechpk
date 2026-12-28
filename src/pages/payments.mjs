@@ -82,11 +82,46 @@ export function buildPaymentsPage() {
     <section class="page-hero">
       <div class="container">
         ${renderBreadcrumbs([{ label: 'Home', href: '/' }, { label: 'Payment Policy' }])}
-        <h1>Transparent payment rails, milestones &amp; buyer protection.</h1>
-        <p class="hero-lead">
-          Clear invoicing for clients in the <strong>USA, UK, Australia, Pakistan, and worldwide</strong> &mdash; pay in your local currency with stage-gated approvals and zero hidden surcharges.
-        </p>
-        ${renderCurrencyBar('View example milestones in:')}
+        <div class="subhero-split">
+          <div class="subhero-copy">
+            <h1>Transparent payment rails, milestones &amp; buyer protection.</h1>
+            <p class="hero-lead">
+              Clear invoicing for clients in the <strong>USA, UK, Australia, Pakistan, and worldwide</strong> &mdash; pay in your local currency with stage-gated approvals and zero hidden surcharges.
+            </p>
+            ${renderCurrencyBar('View example milestones in:')}
+          </div>
+
+          <aside class="subhero-visual-card" aria-hidden="true">
+            <div class="svc-orb-glow"></div>
+            <div class="svc-top">
+              <span class="svc-live-badge"><i class="live-dot is-emerald"></i>Stage-Gated Protection</span>
+              <span class="svc-tag">USD &middot; GBP &middot; AUD &middot; PKR</span>
+            </div>
+            <div class="milestone-flow-rail">
+              <div class="mfr-step">
+                <span class="mfr-badge">01</span>
+                <div>
+                  <strong>Kickoff &amp; Architecture</strong>
+                  <span>Written scope, fixed invoice &amp; timeline locked</span>
+                </div>
+              </div>
+              <div class="mfr-step">
+                <span class="mfr-badge">02</span>
+                <div>
+                  <strong>Live Staging Sign-Off</strong>
+                  <span>Test real screens on phone &amp; desktop before launch</span>
+                </div>
+              </div>
+              <div class="mfr-step">
+                <span class="mfr-badge">03</span>
+                <div>
+                  <strong>100% Code &amp; IP Transfer</strong>
+                  <span>Full Git repo, cloud keys &amp; 14–30d warranty</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 

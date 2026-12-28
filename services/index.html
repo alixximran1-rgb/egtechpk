@@ -22,7 +22,7 @@
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jakarta-800.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/jakarta-700.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-400.woff2" crossorigin />
-  <link rel="stylesheet" href="../assets/css/main.css?v=a7efe3af" />
+  <link rel="stylesheet" href="../assets/css/main.css?v=1909dc94" />
   <script>(function(){try{var p=new URLSearchParams(location.search).get('country');var c=(p||localStorage.getItem('egtech_country')||'usa').toLowerCase();if(c==='uk'||c==='au'||c==='pk'){document.documentElement.dataset.pendingCurrency=c;}}catch(e){}})()</script>
   <noscript><style>html[data-pending-currency] [data-price-key]{visibility:visible!important}</style></noscript>
   <meta property="og:type" content="website" />
@@ -46,7 +46,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://egtechpk.com/"},{"@type":"ListItem","position":2,"name":"Services & Pricing","item":"https://egtechpk.com/services/"}]}</script>
   
 </head>
-<body>
+<body class="page-sub page-services" data-page="services">
   <canvas id="cosmosBg" class="cosmos-bg-canvas" aria-hidden="true"></canvas>
   <header class="site-masthead" data-masthead>
     <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
@@ -190,16 +190,61 @@
         <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services &amp; Pricing</span>
   </nav>
-        <h1>Five focused services at transparent, market-grounded rates.</h1>
-        <p class="hero-lead">
-          We run lean without unnecessary agency overhead and pass those savings straight to you &mdash; with fixed written quotes, weekly staging previews, and 100% source code ownership.
-        </p>
+        <div class="subhero-split">
+          <div class="subhero-copy">
+            <h1>Five focused services at transparent, market-grounded rates.</h1>
+            <p class="hero-lead">
+              We run lean without unnecessary agency overhead and pass those savings straight to you &mdash; with fixed written quotes, weekly staging previews, and 100% source code ownership.
+            </p>
 
-        <div class="jump-pills">
-          <a href="#web" class="jump-pill">Web Platforms</a><a href="#software" class="jump-pill">Custom Software</a><a href="#shopify" class="jump-pill">Shopify Stores</a><a href="#design" class="jump-pill">Brand &amp; UI Design</a><a href="#ai" class="jump-pill">AI Voice &amp; Agents</a>
-          <a href="#pricing-compare" class="jump-pill jump-pill-accent">Rate Comparison</a>
-          <a href="#estimator" class="jump-pill">Cost Calculator</a>
-          <a href="#retainers" class="jump-pill">Monthly Retainers</a>
+            <div class="jump-pills">
+              <a href="#web" class="jump-pill">Web Platforms</a><a href="#software" class="jump-pill">Custom Software</a><a href="#shopify" class="jump-pill">Shopify Stores</a><a href="#design" class="jump-pill">Brand &amp; UI Design</a><a href="#ai" class="jump-pill">AI Voice &amp; Agents</a>
+              <a href="#pricing-compare" class="jump-pill jump-pill-accent">Rate Comparison</a>
+              <a href="#estimator" class="jump-pill">Cost Calculator</a>
+              <a href="#retainers" class="jump-pill">Monthly Retainers</a>
+            </div>
+          </div>
+
+          <aside class="subhero-visual-card" aria-hidden="true">
+            <div class="svc-orb-glow"></div>
+            <div class="svc-top">
+              <span class="svc-live-badge"><i class="live-dot"></i>Fixed-Scope Studio</span>
+              <span class="svc-tag">43–47% Below Agency</span>
+            </div>
+            <div class="svc-stack-layers">
+              <div class="svc-layer svc-layer-1">
+                <span class="svc-layer-idx">01</span>
+                <div class="svc-layer-body">
+                  <strong>Web &amp; Storefronts</strong>
+                  <span>Sub-second mobile speed &amp; SEO</span>
+                </div>
+                <em class="svc-layer-val" data-price-key="web_start">From $399</em>
+              </div>
+              <div class="svc-layer svc-layer-2">
+                <span class="svc-layer-idx">02</span>
+                <div class="svc-layer-body">
+                  <strong>24/7 AI Voice &amp; WhatsApp</strong>
+                  <span>Live booking, callbacks &amp; COD</span>
+                </div>
+                <em class="svc-layer-val" data-price-key="ai_start">From $449</em>
+              </div>
+              <div class="svc-layer svc-layer-3">
+                <span class="svc-layer-idx">03</span>
+                <div class="svc-layer-body">
+                  <strong>Custom ERP &amp; Portals</strong>
+                  <span>React, Postgres &amp; 100% IP handover</span>
+                </div>
+                <em class="svc-layer-val" data-price-key="software_start">From $950</em>
+              </div>
+            </div>
+            <div class="svc-meter-bar">
+              <div class="svc-meter-labels">
+                <span>Client Code &amp; Repo Ownership</span>
+                <strong>100% Yours</strong>
+              </div>
+              <div class="svc-meter-track"><i class="svc-meter-fill"></i></div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -988,7 +1033,7 @@
   </div>
 
   <script src="../assets/js/data.js?v=19d21bba" defer></script>
-  <script src="../assets/js/app.js?v=35a30442" defer></script>
+  <script src="../assets/js/app.js?v=c5cebc99" defer></script>
   
 </body>
 </html>
