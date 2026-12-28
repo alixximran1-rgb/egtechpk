@@ -194,6 +194,7 @@ export function renderLayout({
   <meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow'}" />
   <meta name="google-site-verification" content="${SITE.googleVerification}" />
   <meta name="author" content="${SITE.name}" />
+  <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="${SITE.themeColor}" />
   <meta name="apple-mobile-web-app-title" content="${SITE.name}" />
   <meta name="format-detection" content="telephone=no" />

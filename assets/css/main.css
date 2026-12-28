@@ -52,6 +52,7 @@ html[data-pending-currency] [data-price-key] {
 }
 
 :root {
+  color-scheme: dark;
   --bg: #070D1C;
   --surface: rgba(13, 23, 46, 0.72);
   --surface-2: rgba(20, 34, 66, 0.86);
@@ -8362,6 +8363,93 @@ body.page-sub :is(.service-deep-card, .retainer-card, .bundle-card, .stack-matri
     grid-column: 2;
   }
 }
+
+/* ══ Dark-Mode-Only Text Legibility & Mobile Force-Dark Protection ══════ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #FFFFFF;
+    --body: #E6F0FF;
+    --muted: #BDD2F2;
+    --accent-mid: #B4E8FF;
+  }
+
+  .field-group input::placeholder,
+  .field-group textarea::placeholder,
+  .sandbox-input-row input::placeholder,
+  .sandbox-input-form input::placeholder {
+    color: #9BB4DA;
+  }
+
+  .me-pct,
+  .window-tag,
+  .arch-layer-row strong,
+  .sandbox-live-pill,
+  .sandbox-chip:hover,
+  .vsc-tab:hover,
+  .playbook-tab:hover {
+    color: var(--accent-mid) !important;
+  }
+
+  /* Prevent mobile dark-mode engines from inverting high-contrast button text */
+  .btn-white,
+  .site-masthead .masthead-cta {
+    color: #04060F !important;
+    -webkit-text-fill-color: #04060F;
+  }
+
+  .btn-accent,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-outline-light,
+  .btn-whatsapp,
+  .lk-spotlight .sp-btn {
+    color: #FFFFFF;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+@media (max-width: 900px) and (prefers-color-scheme: dark) {
+  /* Replace transparent background-clip text fills with pure crisp #FFFFFF on mobile dark mode
+     so Samsung Internet, MIUI, and mobile in-app WebViews never dim or invert gradient headings */
+  .lk-spotlight .sp-h1,
+  .lk-spotlight .sp-h2,
+  .page-hero h1,
+  .section-header-split h2,
+  .workbench-copy h2,
+  .sandbox-split h2,
+  .faq-intro h2,
+  .cta-band-inner h2,
+  .navy-feature-copy h2,
+  .founder-spotlight-card .founder-card-head h2,
+  .not-found-box h1 {
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+  }
+
+  body,
+  .clean-list,
+  .clean-list li,
+  .offer-card p,
+  .service-deep-card p,
+  .retainer-card > p,
+  .bundle-card > p,
+  .case-info-pane p,
+  .faq-panel-inner p {
+    color: #ECF4FF;
+  }
+
+  .site-masthead .masthead-nav a,
+  .mobile-drawer nav a,
+  .lk-spotlight .sp-drawer-nav a,
+  .footer-link-list a,
+  .footer-summary {
+    color: #F2F7FF;
+  }
+}
+
 
 
 
